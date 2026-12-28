@@ -122,7 +122,7 @@ annual and runs one to three years behind, and unemployment is monthly.
 - The last pull covered 2010 to 2024, and every total was within 1.6% of the NCES table. The feed fills the years that table lacks.
 - If the API fails, the last good pull is used and a warning is printed.
 - Every processed row says `live_api` or `snapshot` in its `access` column.
-- A free GitHub Action refreshes IPEDS monthly, and another checks the live page daily. Next releases are listed in [`data/raw/sources.csv`](data/raw/sources.csv).
+- A free GitHub Action refreshes IPEDS monthly, and another checks the live page daily. The daily run also adds one row to [`data/daily_log.csv`](data/daily_log.csv), so releases and revisions can be traced. Next releases are listed in [`data/raw/sources.csv`](data/raw/sources.csv).
 
 ## 4. Who is losing students
 

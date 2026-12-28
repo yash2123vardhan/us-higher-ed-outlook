@@ -1,7 +1,8 @@
 name: Update live page
 on:
-  schedule:
-    - cron: "23 4 * * *"   # daily check; the page changes only when a source does
+  schedule:   # morning and afternoon in Chicago; the second run is a backup if GitHub skips the first
+    - cron: "23 15 * * *"
+    - cron: "23 21 * * *"
   workflow_dispatch:
   push:
     branches: [main]
@@ -20,12 +21,13 @@ jobs:
           python-version: "3.12"
       - run: pip install -r requirements.txt
       - run: python scripts/update_live.py
+      - run: python scripts/daily_log.py
       - name: Commit if the data changed
         run: |
-          git add docs/live.json
+          git add data/daily_log.csv docs/live.json
           git diff --cached --quiet && exit 0
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Update live page data"
+          git config user.name "Yash Vardhan"
+          git config user.email "119387028+yash2123vardhan@users.noreply.github.com"
+          TZ=America/Chicago git commit -m "Update live page data (automated daily run)"
           git pull --rebase
           git push
