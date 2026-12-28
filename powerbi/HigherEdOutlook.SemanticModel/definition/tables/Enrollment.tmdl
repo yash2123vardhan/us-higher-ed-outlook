@@ -1,0 +1,46 @@
+table Enrollment
+	lineageTag: 54d160a1-9bca-5eb3-bd1d-9847dfcbfd25
+
+	measure 'Students enrolled' = SUM(Enrollment[Students])
+		formatString: #,0
+		lineageTag: 1160da2d-86a1-55ce-b7fa-1978958a4614
+
+	column 'Type of college'
+		dataType: string
+		lineageTag: 9323d8f6-3dbd-5d26-b8ef-5006790a4657
+		summarizeBy: none
+		sourceColumn: Type of college
+
+		annotation SummarizationSetBy = User
+
+	column Fall
+		dataType: int64
+		formatString: 0
+		lineageTag: f2808e58-2725-572e-9e73-198b5864d2be
+		summarizeBy: none
+		sourceColumn: Fall
+
+		annotation SummarizationSetBy = User
+
+	column Students
+		dataType: int64
+		formatString: 0
+		lineageTag: 5735ddcd-3860-5ea6-bb3c-db38318196cd
+		summarizeBy: none
+		sourceColumn: Students
+
+		annotation SummarizationSetBy = User
+
+	partition Enrollment = m
+		mode: import
+		source =
+				let
+				    Source = Table.PromoteHeaders(Csv.Document(Web.Contents("https://raw.githubusercontent.com/yash2123vardhan/us-higher-ed-outlook/main/", [RelativePath = "data/processed/enrollment_trends.csv"]), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]), [PromoteAllScalars = true]),
+				    Sectors = {"Public 4-year", "Public 2-year", "Private nonprofit 4-year", "Private for-profit"},
+				    Kept = Table.SelectRows(Source, each [metric] = "fall_headcount" and [value] <> "" and List.Contains(Sectors, [entity])),
+				    Named = Table.RenameColumns(Table.SelectColumns(Kept, {"entity", "period", "value"}), {{"entity", "Type of college"}, {"period", "Fall"}, {"value", "Students"}}),
+				    Numbers = Table.TransformColumnTypes(Named, {{"Fall", Int64.Type}, {"Students", type number}}, "en-US"),
+				    Result = Table.TransformColumnTypes(Numbers, {{"Students", Int64.Type}})
+				in
+				    Result
+

@@ -1,0 +1,55 @@
+table Students
+	lineageTag: 9a58707c-0fc3-53b8-8145-17e125ba5676
+
+	measure 'New international students' = CALCULATE(SUM(Students[Students]), Students[Group] = "New international")
+		formatString: #,0
+		lineageTag: a5b03fd2-8e75-59a5-92bd-5742bcec79dd
+
+	measure 'New international, latest year' = VAR LastYear = MAX(Students[School year]) RETURN CALCULATE([New international students], Students[School year] = LastYear)
+		formatString: #,0
+		lineageTag: b146b565-e528-5291-a391-8caf1fc5e50f
+
+	measure 'Change since 2015/16' = DIVIDE([New international, latest year], CALCULATE([New international students], Students[School year] = "2015/16")) - 1
+		formatString: 0%
+		lineageTag: 4fb34229-b920-5c5b-8a20-ddc9407609b0
+
+	column Group
+		dataType: string
+		lineageTag: 843f55d5-0b35-5930-af1b-eef43247c573
+		summarizeBy: none
+		sourceColumn: Group
+
+		annotation SummarizationSetBy = User
+
+	column 'School year'
+		dataType: string
+		lineageTag: 06eda7f4-0bae-5903-bd7b-92b890ca0e71
+		summarizeBy: none
+		sourceColumn: School year
+
+		annotation SummarizationSetBy = User
+
+	column Students
+		dataType: int64
+		formatString: 0
+		lineageTag: cad1cecf-1415-5426-a02a-d7dfcaf7a4ce
+		summarizeBy: none
+		sourceColumn: Students
+
+		annotation SummarizationSetBy = User
+
+	partition Students = m
+		mode: import
+		source =
+				let
+				    Source = Json.Document(Web.Contents("https://raw.githubusercontent.com/yash2123vardhan/us-higher-ed-outlook/main/", [RelativePath = "docs/live.json"])),
+				    Groups = Record.ToTable(Source[students]),
+				    Rows = Table.AddColumn(Groups, "Rows", each Record.ToTable([Value])),
+				    Trimmed = Table.RenameColumns(Table.RemoveColumns(Rows, {"Value"}), {{"Name", "Key"}}),
+				    Expanded = Table.ExpandTableColumn(Trimmed, "Rows", {"Name", "Value"}, {"School year", "Students"}),
+				    Named = Table.AddColumn(Expanded, "Group", each if [Key] = "new_international" then "New international" else if [Key] = "all_international" then "All international" else "All US students", type text),
+				    Typed = Table.TransformColumnTypes(Named, {{"School year", type text}, {"Students", Int64.Type}}, "en-US"),
+				    Result = Table.SelectColumns(Typed, {"Group", "School year", "Students"})
+				in
+				    Result
+

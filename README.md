@@ -3,7 +3,16 @@
 AI, demographics and falling international enrollment: sourced data, a live IPEDS feed and a 10-year scenario model.
 Data to December 2026.
 
-**Live page:** students by year since 2015, plus the monthly job market for graduates, in [`docs/index.html`](docs/index.html).
+## Live report
+
+![Live report: new international students each year and monthly unemployment](output/live_report.png)
+
+This picture is redrawn from the newest data by a daily GitHub job. Student numbers change each November and unemployment changes monthly.
+
+**Power BI version:** download the repository and open [`powerbi/HigherEdOutlook.pbip`](powerbi/HigherEdOutlook.pbip) in Power BI Desktop.
+It reads this repository online, so **Refresh** loads the newest figures. [How to open it and publish it](powerbi/README.md).
+
+The same data is on a web page in [`docs/index.html`](docs/index.html).
 
 ![Enrollment since 2010, in total and by type of college](output/01_enrollment_by_sector.png)
 
@@ -251,8 +260,8 @@ $$\text{Jobs lost}_n = \left[(C_0 - C_n) + T(S_0 - S_n)\right] \times \frac{3094
   were still in the US five years later. Doctoral enrollment rose 3%, so the research pipeline has not shrunk yet. The risk is in
   master's students: about 67,000 fewer in one year, of whom some 15,000 to 27,000 might have become STEM workers `[EST]`.
 - **College towns.** Losses land where colleges are the main employer. This project has no town-level data, so it does not rank them.
-- **Closures.** A Philadelphia Fed study models up to 80 extra closures in a worst case. Secondary sources disagree on whether that is
-  a total or a yearly rate, so it is left out of the model.
+- **Closures.** A [Federal Reserve study](https://federalreserve.gov/econres/feds/files/2025003pap.pdf) models up to 80 extra closures a year if enrollment fell 15% at once. That is its
+  worst case, not a forecast, and it is not part of this project's model.
 - **Wages.** Fewer graduates could raise the pay premium for a degree, while AI could lower it for entry-level work. This project does not
   estimate the net effect.
 
@@ -267,6 +276,7 @@ python scripts/fetch_data.py            # live API plus snapshots
 python scripts/fetch_data.py --offline  # no internet needed
 python scripts/analysis.py              # results and charts in output/
 python scripts/update_live.py           # data for the live page
+python scripts/live_report.py           # picture at the top of this page
 python -m pytest                        # tests
 ```
 
@@ -280,6 +290,7 @@ data/processed/   the four datasets used by the analysis
 scripts/          fetch_data.py, analysis.py, update_live.py
 output/           charts, scenarios.csv, results.md
 docs/             live page and its data
+powerbi/          Power BI project that reads this repository online
 tests/            data and model checks
 ```
 

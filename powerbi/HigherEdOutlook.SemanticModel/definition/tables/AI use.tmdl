@@ -1,0 +1,46 @@
+table 'AI use'
+	lineageTag: b5060e3e-403d-591c-a087-03637a325f20
+
+	measure 'Share of students, %' = AVERAGE('AI use'[Percent])
+		formatString: 0
+		lineageTag: b68b7a59-8995-587b-9577-a83005f0f3bf
+
+	column Who
+		dataType: string
+		lineageTag: 96ada326-f8dd-5890-9a75-2a8cc3ebe426
+		summarizeBy: none
+		sourceColumn: Who
+
+		annotation SummarizationSetBy = User
+
+	column Task
+		dataType: string
+		lineageTag: 9fb3be3b-5868-5cb1-b38e-134708975c11
+		summarizeBy: none
+		sourceColumn: Task
+
+		annotation SummarizationSetBy = User
+
+	column Percent
+		dataType: double
+		lineageTag: 7e199448-75ba-52c4-9e0f-e0c6587ee93e
+		summarizeBy: none
+		sourceColumn: Percent
+
+		annotation SummarizationSetBy = User
+
+	partition 'AI use' = m
+		mode: import
+		source =
+				let
+				    Source = Table.PromoteHeaders(Csv.Document(Web.Contents("https://raw.githubusercontent.com/yash2123vardhan/us-higher-ed-outlook/main/", [RelativePath = "data/processed/ai_use_and_learning.csv"]), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]), [PromoteAllScalars = true]),
+				    Labels = [explain_concepts = "Explain a concept", practice_quizzes = "Make practice quizzes", summarize_readings = "Summarize readings", draft_essays = "Draft essays", answers_without_understanding = "Get answers without understanding", paste_with_little_editing = "Paste AI text with little editing"],
+				    Kept = Table.SelectRows(Source, each ([entity] = "Self" or [entity] = "Peers") and Record.HasFields(Labels, [metric])),
+				    Task = Table.AddColumn(Kept, "Task", each Record.Field(Labels, [metric]), type text),
+				    Who = Table.AddColumn(Task, "Who", each if [entity] = "Self" then "I do this" else "My peers do this", type text),
+				    Named = Table.RenameColumns(Who, {{"value", "Percent"}}),
+				    Typed = Table.TransformColumnTypes(Named, {{"Percent", type number}}, "en-US"),
+				    Result = Table.SelectColumns(Typed, {"Who", "Task", "Percent"})
+				in
+				    Result
+

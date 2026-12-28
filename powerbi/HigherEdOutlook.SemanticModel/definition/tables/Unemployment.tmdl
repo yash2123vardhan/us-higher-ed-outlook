@@ -1,0 +1,55 @@
+table Unemployment
+	lineageTag: 86bc9d41-b5c9-5204-8645-e6de48a8fcac
+
+	measure 'Unemployment rate' = AVERAGE(Unemployment[Rate])
+		formatString: 0.0
+		lineageTag: 658dd605-b18c-5d4c-b47c-f0e639edc322
+
+	measure 'Graduate unemployment, latest %' = VAR LastMonth = CALCULATE(MAX(Unemployment[Month]), Unemployment[Group] = "College graduates, 25 and over") RETURN CALCULATE(AVERAGE(Unemployment[Rate]), Unemployment[Group] = "College graduates, 25 and over", Unemployment[Month] = LastMonth)
+		formatString: 0.0
+		lineageTag: a7d3f794-bf40-54ac-ab9a-382f32ae887d
+
+	measure 'Latest month' = FORMAT(MAX(Unemployment[Month]), "MMMM yyyy")
+		lineageTag: 88b99d65-d9a5-5cf4-aa1f-e5847e309462
+
+	column Group
+		dataType: string
+		lineageTag: 23576356-c47e-578d-aa6d-18603e54f44c
+		summarizeBy: none
+		sourceColumn: Group
+
+		annotation SummarizationSetBy = User
+
+	column Month
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: 6ccaedd0-9f09-5fdc-8060-bc0ed2703f2f
+		summarizeBy: none
+		sourceColumn: Month
+
+		annotation SummarizationSetBy = User
+
+	column Rate
+		dataType: double
+		lineageTag: efb35f77-b4af-589a-a952-4b1aae1c9dc7
+		summarizeBy: none
+		sourceColumn: Rate
+
+		annotation SummarizationSetBy = User
+
+	partition Unemployment = m
+		mode: import
+		source =
+				let
+				    Source = Json.Document(Web.Contents("https://raw.githubusercontent.com/yash2123vardhan/us-higher-ed-outlook/main/", [RelativePath = "docs/live.json"])),
+				    Groups = Record.ToTable(Source[unemployment]),
+				    Rows = Table.AddColumn(Groups, "Rows", each Record.ToTable([Value])),
+				    Trimmed = Table.RenameColumns(Table.RemoveColumns(Rows, {"Value"}), {{"Name", "Key"}}),
+				    Expanded = Table.ExpandTableColumn(Trimmed, "Rows", {"Name", "Value"}, {"MonthText", "Rate"}),
+				    Named = Table.AddColumn(Expanded, "Group", each if [Key] = "graduates" then "College graduates, 25 and over" else "All workers, 16 and over", type text),
+				    Dated = Table.AddColumn(Named, "Month", each Date.FromText([MonthText] & "-01", [Format = "yyyy-MM-dd", Culture = "en-US"]), type date),
+				    Typed = Table.TransformColumnTypes(Dated, {{"Rate", type number}}, "en-US"),
+				    Result = Table.SelectColumns(Typed, {"Group", "Month", "Rate"})
+				in
+				    Result
+
