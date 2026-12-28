@@ -125,7 +125,7 @@ def run() -> pd.DataFrame:
     a, b = share("Men", "changed_major", "2025", mind), share("Women", "changed_major", "2025", mind)
     lo, hi, p = proportions(a, 3801 * 0.3, b, 3801 * 0.7)
     add("Men changed major because of AI more than women", f"{100 * (a - b):+.0f} points", p, "Two-group test, cautious group sizes",
-        "Assumes only 30% of respondents were men, because the split was not found", lo, hi)
+        "An online panel, not a random sample. Assumes only 30% of respondents were men, because the split was not found", lo, hi)
 
     df = pd.DataFrame(rows)
     df["p_adjusted"] = multipletests(df.p_value, method="holm")[1]

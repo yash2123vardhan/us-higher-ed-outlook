@@ -259,7 +259,7 @@ def chart_majors(enrol: pd.DataFrame, mind: pd.DataFrame) -> None:
     left.set_title("Change in enrollment, fall 2025 to fall 2026", loc="left", fontsize=10.5)
     groups = ["Men", "Women", "Associate", "Bachelor's"]
     y = np.arange(4)[::-1]
-    for off, metric, color, label in ((0.2, "considered_changing_major", BLUE, "Seriously considered changing major"),
+    for off, metric, color, label in ((0.2, "considered_changing_major", BLUE, "Thought about changing major*"),
                                       (-0.2, "changed_major", YELLOW, "Already changed major")):
         v = [get(mind, g, metric, "2025") for g in groups]
         right.barh(y + off, v, height=0.36, color=color, label=label)
@@ -275,7 +275,7 @@ def chart_majors(enrol: pd.DataFrame, mind: pd.DataFrame) -> None:
     finish(fig, "02_ai_major_shifts.png", "Students are leaving computer science while health keeps growing",
            "Enrollment by field, and how many students say AI changed their plans.",
            "Sources: National Student Clearinghouse, preliminary fall 2026 (it does not say why majors changed); "
-           "Lumina Foundation-Gallup, n = 3,801.")
+           "Lumina Foundation-Gallup, n = 3,801.\n* At least a fair amount of thought.")
 
 
 def chart_international(intl: pd.DataFrame) -> None:

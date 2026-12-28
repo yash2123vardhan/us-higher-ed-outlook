@@ -58,11 +58,14 @@ only ask whether a pattern is larger than chance.
 
 ![Change in majors, and students reconsidering because of AI](output/02_ai_major_shifts.png)
 
-| Because of AI (October 2025) | Seriously considered changing major | Already changed |
+| Because of AI (October 2025) | Gave changing major at least a fair amount of thought | Already changed |
 |---|---:|---:|
 | All students | 47% | 16% |
 | Associate / bachelor's | 56% / 42% | 19% / 13% |
 | Men / women | 60% / 38% | 21% / 12% |
+
+Source: [Lumina-Gallup](https://news.gallup.com/poll/704087/college-students-weigh-impact-majors-careers.aspx), 3,801 US students, self-reported. They came from an online panel, not a random sample,
+so the results are weighted but may not match all students. About seven in ten technology and vocational students had thought about changing.
 
 **Does the worry match reality?**
 
