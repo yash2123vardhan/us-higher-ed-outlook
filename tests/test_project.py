@@ -65,7 +65,16 @@ def test_growth_rates(data):
 def test_ai_use_summary(data):
     s = an.ai_use_summary(data["use"])
     assert s["rule_breaking_daily_vs_monthly_users_ratio"] == pytest.approx(26 / 7)
-    assert s["paste_peers_minus_self_points"] == 42
+    assert s["paste_peers_minus_self_points"] == pytest.approx(41.7)
+
+
+def test_fact_checks_point_to_current_records():
+    checks = pd.read_csv(fd.ROOT / "data" / "fact_checks.csv")
+    records = pd.concat([fd.load_snapshot(n) for n in fd.OUTPUTS]).set_index("record_id")
+    assert checks.notna().all().all()
+    assert set(checks.record) <= set(records.index)
+    latest = checks.drop_duplicates("record", keep="last")
+    assert (latest.source_link.to_numpy() == records.loc[latest.record, "source_url"].to_numpy()).all()
 
 
 def test_no_change_means_no_loss(data):

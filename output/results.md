@@ -22,7 +22,7 @@ Computer science at four-year colleges, fall 2024 to fall 2026: -19.5%
 
 - rule_breaking_daily_vs_monthly_users_ratio: 3.7
 - papers_mostly_ai_growth_ratio: 4.5
-- paste_peers_minus_self_points: 42.0
+- paste_peers_minus_self_points: 41.7
 - believe_harm_non_users_minus_users_points: 18.0
 
 ## International students

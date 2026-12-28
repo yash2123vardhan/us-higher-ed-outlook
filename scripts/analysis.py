@@ -349,7 +349,7 @@ def chart_ai_use(use: pd.DataFrame) -> None:
     finish(fig, "05_ai_use_and_thinking.png", "AI can help or harm thinking, depending on how it is used",
            "Average effects are positive, but they vary widely, and students suspect others of misusing it.",
            f"Not on the right-hand scale: a plain chatbot cut later exam grades by {-drop:.0f}% in a large maths trial (Bastani et al., PNAS 2025). Bars show 95% "
-           "ranges.\nSources: NBER survey via Inside Higher Ed, n = 1,003; arXiv 2607.08849 and 2611.19099 (preprints); Educational Psychology Review, 2026.")
+           "ranges.\nSources: Sacerdote and Parris-Bacon, NBER 36021, n = 1,003; arXiv 2607.08849 and 2611.19099 (preprints); Educational Psychology Review, 2026.")
 
 
 def chart_students(intl: pd.DataFrame) -> None:

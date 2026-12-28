@@ -58,9 +58,9 @@ and international applicants, or covers high-school students.
 
 | Measure | Figure | Read it with care |
 |---|---:|---|
-| Used AI to complete assignments / write a full essay | 25% / 19% | Self-reported, July 2025 |
-| Paste AI text in with little editing: "I do" / "my peers do" | 8% / 50% | The truth is probably in between |
-| Submitted AI work knowing it may break rules | 9% of AI users | 95,513 students, but from spring 2024 |
+| Used AI to complete assignments / write a full essay | 25% / 19% | Self-reported, July 2025, 1,047 students ([source](https://www.insidehighered.com/news/students/academics/2025/08/29/survey-college-students-views-ai)) |
+| Paste AI text in with little editing: "I do" / "my peers do" | 8% / 50% | The truth is probably in between. 1,003 students, working paper ([source](https://ai.dartmouth.edu/sites/ai/files/2026-10/AIs%20Impacts%20in%20Higher%20Education%20Sacerdote%2010.29.26.pdf)) |
+| Submitted AI work knowing it may break rules | At least 9% of AI users | 95,513 students, but from spring 2024 ([source](https://www.universityofcalifornia.edu/news/largest-study-ai-use-undergrads-revealing-disparities-access-and-cheating)) |
 | The same, among daily / monthly AI users | 26% / 7% | A link, not proof that use causes cheating |
 | Papers that are over 80% AI text | 3.3% in 2023, 14.8% in 2025-26 | Turnitin sells the detector, and detectors make mistakes |
 
@@ -275,6 +275,7 @@ rejects any value without one.
 
 ```text
 data/raw/         snapshots, source list, last API pull
+data/fact_checks.csv  figures compared with their original source, and the result
 data/processed/   the four datasets used by the analysis
 scripts/          fetch_data.py, analysis.py, update_live.py
 output/           charts, scenarios.csv, results.md
@@ -302,5 +303,6 @@ tests/            data and model checks
 - **AI-use surveys are self-reported,** and students may under-report what is not allowed.
 - **Possible conflict:** this project was built with Claude, an AI system made by Anthropic, and it covers the effects of AI.
 - **Many figures are second-hand.** Check rows marked `secondary` before citing them.
+  [`data/fact_checks.csv`](data/fact_checks.csv) lists the figures already compared with their original source.
 
 This is research, not financial or policy advice.
