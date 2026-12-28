@@ -100,6 +100,7 @@ and international applicants, or covers high-school students.
 | Submitted AI work knowing it may break rules | At least 9% of AI users | 95,513 students, but from spring 2024 ([source](https://www.universityofcalifornia.edu/news/largest-study-ai-use-undergrads-revealing-disparities-access-and-cheating)) |
 | The same, among daily / monthly AI users | 26% / 7% | A link, not proof that use causes cheating |
 | Papers that are over 80% AI text | 3.3% in 2023, 14.8% in 2025-26 | Turnitin sells the detector, and detectors make mistakes |
+| The same, US colleges only | 19.4% (UK 9.8%, Australia 10.2%) | 33 million US submissions, October 2025 to April 2026. Same detector, so the same doubts ([source](https://www.aap.com.au/aapreleases/cision20260707ae98988/)) |
 
 **Exams**
 
