@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [scripts/update_live.py, data/processed/**, .github/workflows/live-page.yml]
+    paths: [scripts/update_live.py, scripts/fetch_unemployment.py, data/processed/**, .github/workflows/live-page.yml]
 permissions:
   contents: write
 concurrency: live-page
@@ -21,11 +21,12 @@ jobs:
           python-version: "3.12"
       - run: pip install -r requirements.txt
       - run: python scripts/update_live.py
+      - run: python scripts/fetch_unemployment.py
       - run: python scripts/daily_log.py
       - run: python scripts/live_report.py
       - name: Commit if the data changed
         run: |
-          git add data/daily_log.csv docs/live.json output/live_report.png
+          git add data/daily_log.csv data/raw docs/live.json output/live_report.png
           git diff --cached --quiet && exit 0
           git config user.name "Yash Vardhan"
           git config user.email "119387028+yash2123vardhan@users.noreply.github.com"

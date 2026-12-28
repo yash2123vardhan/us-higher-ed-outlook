@@ -43,3 +43,10 @@ def test_power_bi_visuals_use_fields_that_exist():
                 field = next(iter(item["field"].values()))
                 used.add((field["Expression"]["SourceRef"]["Entity"], field["Property"]))
     assert used and used <= fields
+
+
+def test_unemployment_history_reply_is_read():
+    import fetch_unemployment as fu
+    series = [{"seriesID": s, "data": [{"year": "2026", "period": "M11", "value": v}]} for s, v in (("LNS14027662", "2.4"), ("LNS14000036", "8.1"))]
+    reply = {"status": "REQUEST_SUCCEEDED", "Results": {"series": series}}
+    assert fu.parse_many(json.dumps(reply).encode()) == {"graduates_25_and_over": {"2026-11": 2.4}, "ages_20_to_24": {"2026-11": 8.1}}
