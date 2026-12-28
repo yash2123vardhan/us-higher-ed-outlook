@@ -1,5 +1,7 @@
 # Where US higher education is heading
 
+[![Tests](https://github.com/yash2123vardhan/us-higher-ed-outlook/actions/workflows/tests.yml/badge.svg)](https://github.com/yash2123vardhan/us-higher-ed-outlook/actions/workflows/tests.yml)
+
 AI, demographics and falling international enrollment: sourced data, a live IPEDS feed and a 10-year scenario model.
 Data to December 2026.
 
