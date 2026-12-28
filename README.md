@@ -19,6 +19,26 @@ value. The file is [`docs/report.html`](docs/report.html). A simpler page is in 
 
 ![Enrollment since 2010, in total and by type of college](output/01_enrollment_by_sector.png)
 
+## What did I find?
+
+**In one sentence:** the headline fall in international students hides a much larger one, and the evidence that AI has already hurt
+graduates' job prospects is weak.
+
+**Worked out in this project**
+
+| Finding | Result | How sure? |
+|---|---|---|
+| The headline hides the fall in international students | The total fell 2.7% in 2025/26. **Without graduates who stayed on to work (OPT), it fell 8.3%** | Solid: arithmetic on official counts |
+| Total US enrollment turned a corner after 2022 | From -1.0% a year to **+2.9% a year** | Passes the test (adjusted p = 0.044), but on only two years of recovery |
+| Graduate unemployment since ChatGPT | +0.25 points more than overall unemployment explains, but only **+0.09 when compared with 2018-2019** | Weak: it depends on the comparison years |
+| Tuition at risk by 2035/36 | **$8bn to $31bn a year** | What-if scenarios, not a forecast |
+
+**Found by others and brought together here:** AI tools built to teach can raise learning, while a plain chatbot cut later exam grades by
+17% in one large trial.
+
+**What this does not show:** that AI caused students to change major, or that it caused any change in graduate jobs. These tests
+only ask whether a pattern is larger than chance.
+
 ## Key findings
 
 1. **Enrollment is not falling overall today.** It fell about 11% from 2010 to 2022, then recovered to 19.8 million in fall 2024 (official count). The National Student
