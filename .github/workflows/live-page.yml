@@ -1,0 +1,31 @@
+name: Update live page
+on:
+  schedule:
+    - cron: "23 4 * * *"   # daily check; the page changes only when a source does
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [scripts/update_live.py, data/processed/**, .github/workflows/live-page.yml]
+permissions:
+  contents: write
+concurrency: live-page
+jobs:
+  update:
+    runs-on: ubuntu-latest   # free in public repositories
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python scripts/update_live.py
+      - name: Commit if the data changed
+        run: |
+          git add docs/live.json
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update live page data"
+          git pull --rebase
+          git push

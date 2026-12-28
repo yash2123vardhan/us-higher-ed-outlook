@@ -30,7 +30,7 @@ LIVE = RAW / "ipeds_live.csv"
 API = "https://educationdata.urban.org/api/v1/college-university/ipeds"
 COLUMNS = ["record_id", "topic", "entity", "metric", "period", "value", "unit", "status", "source_tier",
            "source_name", "source_date", "source_url", "notes"]
-STATUSES = {"REPORTED", "DERIVED", "[EST]", "[VERIFY]"}
+STATUSES = {"REPORTED", "DERIVED", "[EST]", "UNCONFIRMED", "NOT_FOUND"}
 OUTPUTS = {"snapshot_enrollment": "enrollment_trends", "snapshot_international": "international_contribution",
            "snapshot_mindset": "student_ai_mindset", "snapshot_ai_use": "ai_use_and_learning"}
 FIRST_YEAR = 2010
@@ -149,8 +149,8 @@ def load_snapshot(name: str) -> pd.DataFrame:
         problems.append("columns differ from the schema")
     if set(df.status) - STATUSES:
         problems.append(f"unknown status {set(df.status) - STATUSES}")
-    if (df.value.isna() & (df.status != "[VERIFY]")).any():
-        problems.append("a blank value is not marked [VERIFY]")
+    if (df.value.isna() & (df.status != "NOT_FOUND")).any():
+        problems.append("a blank value is not marked NOT_FOUND")
     if (df.value.notna() & ~df.source_url.fillna("").str.startswith("https://")).any():
         problems.append("a value has no source link")
     if df.record_id.duplicated().any() or df.duplicated(["topic", "entity", "metric", "period"]).any():
@@ -173,7 +173,7 @@ def build(live: pd.DataFrame | None) -> None:
             df = df[~df[keys].apply(tuple, axis=1).isin(extra[keys].apply(tuple, axis=1))]
             df = pd.concat([df, extra], ignore_index=True)
         df.to_csv(PROCESSED / f"{out}.csv", index=False, lineterminator="\n")
-        print(f"{out}.csv: {len(df)} rows ({df.access.eq('live_api').sum()} live, {df.status.eq('[VERIFY]').sum()} to verify)")
+        print(f"{out}.csv: {len(df)} rows ({df.access.eq('live_api').sum()} live, {df.value.isna().sum()} not found)")
 
 
 def main() -> None:

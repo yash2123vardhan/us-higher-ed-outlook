@@ -352,6 +352,28 @@ def chart_ai_use(use: pd.DataFrame) -> None:
            "ranges.\nSources: NBER survey via Inside Higher Ed, n = 1,003; arXiv 2607.08849 and 2611.19099 (preprints); Educational Psychology Review, 2026.")
 
 
+def chart_students(intl: pd.DataFrame) -> None:
+    fig, axes = plt.subplots(3, 1, figsize=(11, 9))
+    groups = [("New international", 1e3, "{:.0f}k", "New international students each year, thousands"),
+              ("All international", 1e6, "{:.2f}m", "All international students, millions"),
+              ("All US higher education", 1e6, "{:.1f}m", "All students in US higher education, millions")]
+    for ax, (name, scale, fmt, title) in zip(axes, groups):
+        s = intl[(intl.entity == name) & (intl.metric == "students") & (intl.period >= "2015/16")].set_index("period")["value"].sort_index()
+        ax.bar(s.index, s / scale, color=BLUE, width=0.72)
+        for i, v in enumerate(s):
+            ax.text(i, v / scale, fmt.format(v / scale), ha="center", va="bottom", fontsize=9)
+        ax.set_ylim(0, s.max() / scale * 1.15)
+        ax.set_yticks([])
+        ax.grid(False)
+        ax.spines["left"].set_visible(False)
+        ax.set_title(title, loc="left", fontsize=10.5)
+    new = lambda y: get(intl, "New international", "students", y)
+    fall = 100 * (1 - new("2025/26") / new("2015/16"))
+    finish(fig, "06_students_since_2015.png", f"The US now attracts {fall:.0f}% fewer new international students than in 2015",
+           "Total numbers held up because more graduates stayed on to work, but fewer new students are arriving.",
+           "Totals for 2020/21 to 2022/23 include students studying online from abroad.\nSource: IIE Open Doors, 2024 to 2026 editions.")
+
+
 def chart_scenarios(sims: pd.DataFrame) -> None:
     fig, axes = plt.subplots(1, 2, figsize=(12, 5.8))
     for ax, col, title, unit in ((axes[0], "tuition_loss", "Tuition revenue lost each year ($bn)", lambda v: f"${v:.0f}bn"),
@@ -407,6 +429,7 @@ def main() -> None:
     chart_international(d["intl"])
     chart_scenarios(sims)
     chart_ai_use(d["use"])
+    chart_students(d["intl"])
     sims.round(3).to_csv(OUT / "scenarios.csv", index=False, lineterminator="\n")
     text = report(d, heads, sims, ASSUMPTIONS)
     (OUT / "results.md").write_text(text, encoding="utf-8")

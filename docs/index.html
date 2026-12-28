@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Students coming to the US, live</title>
+<style>
+:root{--bg:#191919;--ink:#efefef;--muted:#a6a6a6;--line:#383838;--blue:#338ced;--link:#6aabf1;--orange:#e76624}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:960px;margin:0 auto;padding:40px 20px 64px}
+h1{font-size:1.15rem;font-weight:600;margin:0}
+h2{font-size:1.15rem;margin:48px 0 4px}
+a{color:var(--link)}
+.count{font-size:clamp(2.8rem,11vw,6rem);font-weight:700;line-height:1.1;letter-spacing:-.03em;margin:8px 0}
+.muted{color:var(--muted);margin:0;max-width:68ch}
+.chart{margin-top:28px}
+.chart h3{font-size:1rem;margin:0}
+.bars{display:flex;align-items:flex-end;gap:2px;height:150px;margin-top:10px;border-bottom:1px solid var(--line)}
+.bar{flex:1;height:100%;display:flex;align-items:flex-end;background:none;border:0;padding:0;cursor:pointer}
+.bar i{display:block;width:100%;background:var(--blue);border-radius:4px 4px 0 0;opacity:.55}
+.bar[aria-pressed=true] i{opacity:1}
+.bar:hover i{opacity:.85}
+.bar:focus-visible,a:focus-visible,.scroll:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.ends{display:flex;justify-content:space-between;color:var(--muted);font-size:.85rem;margin-top:4px}
+.scroll{overflow-x:auto;margin-top:12px}
+table{border-collapse:collapse;width:100%;font-size:.95rem;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:9px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:24px;margin:20px 0 0}
+dt{color:var(--muted);font-size:.9rem}
+dd{margin:0;font-size:1.7rem;font-weight:600}
+dd small{display:block;font-size:.85rem;font-weight:400;color:var(--muted)}
+footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);font-size:.9rem;color:var(--muted)}
+footer p{max-width:75ch}
+#warn{color:#f0854c}
+</style>
+</head>
+<body>
+<main>
+  <h1 id="title">New international students in the US</h1>
+  <div class="count" id="count">…</div>
+  <p class="muted" id="basis" aria-live="polite">Loading the latest data.</p>
+  <div id="charts"></div>
+  <h2>Every year since 2015</h2>
+  <div class="scroll" tabindex="0" role="region" aria-label="Students by year">
+    <table><thead><tr><th>School year</th><th>New international</th><th>Change</th><th>All international</th><th>All US students</th><th>International share</th></tr></thead><tbody id="rows"></tbody></table>
+  </div>
+  <h2>Job market for graduates</h2>
+  <p class="muted">Official monthly unemployment rates, checked every day.</p>
+  <dl id="jobs"></dl>
+  <footer>
+    <p id="warn"></p>
+    <p><strong>What "live" means here.</strong> This page checks its sources daily and always shows the newest official figures. Student numbers are published once a year, each November, so they change yearly. Unemployment changes monthly. Nobody publishes student arrivals in real time.</p>
+    <p>New students are those at a US college for the first time. All international students include recent graduates working on Optional Practical Training. Totals for 2020/21 to 2022/23 include students studying online from abroad.</p>
+    <p>Sources: <a href="https://opendoorsdata.org/">IIE Open Doors</a> (students, entered by hand each November) and the <a href="https://www.bls.gov/cps/">Bureau of Labor Statistics</a> (unemployment, automatic). BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov.</p>
+    <p id="updated"></p>
+  </footer>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
+const fmt = n => n.toLocaleString("en-US");
+const pct = (a, b) => { const c = 100 * (a / b - 1); return (c > 0 ? "+" : c < 0 ? "\u2212" : "") + Math.abs(c).toFixed(1) + "%"; };
+const month = s => new Date(s + "-15T12:00Z").toLocaleDateString("en-US", {year: "numeric", month: "long", timeZone: "UTC"});
+const NAMES = {new_international: "New international students each year", all_international: "All international students", all_us: "All students in US higher education"};
+
+async function load() {
+  // The repository copy is newest; the copy beside this page is the fallback.
+  const user = location.hostname.endsWith(".github.io") ? location.hostname.split(".")[0] : null;
+  const repo = location.pathname.split("/")[1];
+  const urls = ["live.json"];
+  if (user && repo) urls.unshift(`https://raw.githubusercontent.com/${user}/${repo}/main/docs/live.json`);
+  for (const url of urls) {
+    try { const r = await fetch(url, {cache: "no-cache"}); if (r.ok) return await r.json(); } catch (e) {}
+  }
+  throw new Error("no data");
+}
+
+function show(s, year) {
+  const years = Object.keys(s.new_international), i = years.indexOf(year), n = s.new_international;
+  $("title").textContent = `New international students in the US, ${year}`;
+  $("count").textContent = fmt(n[year]);
+  $("basis").textContent = (i > 0 ? `${pct(n[year], n[years[i - 1]])} from the year before. ` : "") + "Select any bar to see that year.";
+  document.querySelectorAll(".bar").forEach(b => b.setAttribute("aria-pressed", b.dataset.year === year));
+  document.querySelectorAll("[data-key]").forEach(v => v.textContent = `${fmt(s[v.dataset.key][year])} in ${year}`);
+}
+
+function draw(s) {
+  const years = Object.keys(s.new_international);
+  for (const key in NAMES) {
+    const box = el("div", null, "chart"), bars = el("div", null, "bars"), ends = el("div", null, "ends"), now = el("p", "", "muted");
+    now.dataset.key = key;
+    const top = Math.max(...Object.values(s[key]));
+    for (const y of years) {
+      const b = el("button", null, "bar"), fill = el("i");
+      b.type = "button"; b.dataset.year = y; b.title = `${y}: ${fmt(s[key][y])}`; b.setAttribute("aria-label", b.title);
+      fill.style.height = 100 * s[key][y] / top + "%";
+      b.append(fill); b.onclick = () => show(s, y); bars.append(b);
+    }
+    ends.append(el("span", years[0]), el("span", years.at(-1)));
+    box.append(el("h3", NAMES[key]), now, bars, ends); $("charts").append(box);
+  }
+  years.map((y, i) => [y, fmt(s.new_international[y]), i ? pct(s.new_international[y], s.new_international[years[i - 1]]) : "", fmt(s.all_international[y]), fmt(s.all_us[y]), (100 * s.all_international[y] / s.all_us[y]).toFixed(1) + "%"])
+    .reverse().forEach(cells => { const tr = el("tr"); cells.forEach(c => tr.append(el("td", c))); $("rows").append(tr); });
+  show(s, years.at(-1));
+}
+
+load().then(d => {
+  draw(d.students);
+  for (const [key, name] of [["graduates", "College graduates, 25 and over"], ["everyone", "All workers, 16 and over"]]) {
+    const v = d.unemployment[key], box = el("div"), dd = el("dd", v ? v[Object.keys(v).at(-1)].toFixed(1) + "%" : "Not loaded yet");
+    if (v) {
+      const last = Object.keys(v).at(-1), prior = `${last.slice(0, 4) - 1}${last.slice(4)}`;
+      dd.append(el("small", month(last) + (v[prior] ? `, against ${v[prior].toFixed(1)}% a year earlier` : "")));
+    }
+    box.append(el("dt", name), dd); $("jobs").append(box);
+  }
+  if (Object.keys(d.errors).length) $("warn").textContent = "The last check could not reach the unemployment source, so older figures may be shown.";
+  $("updated").textContent = `Data last changed ${d.updated.replace("T", " ").replace("Z", " UTC")}.`;
+}).catch(() => { $("count").textContent = "Unavailable"; $("basis").textContent = "The data could not be loaded. Try again in a few minutes."; });
+</script>
+</body>
+</html>

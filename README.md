@@ -3,6 +3,8 @@
 AI, demographics and falling international enrollment: sourced data, a live IPEDS feed and a 10-year scenario model.
 Data to December 2026.
 
+**Live page:** students by year since 2015, plus the monthly job market for graduates, in [`docs/index.html`](docs/index.html).
+
 ![Enrollment since 2010, in total and by type of college](output/01_enrollment_by_sector.png)
 
 ## Key findings
@@ -64,7 +66,7 @@ and international applicants, or covers high-school students.
 
 **Exams**
 
-- 46% of students use AI to study for tests. No reliable national figure was found for AI use *during* exams, so it is marked `[VERIFY]`.
+- 46% of students use AI to study for tests. No reliable national figure was found for AI use *during* exams, so that gap is left open.
 - Colleges are moving back to paper. Exam-booklet sales at UC Berkeley's store rose 80% over two years, and Princeton began supervising
   in-person exams in July 2026 after 133 years without doing so ([source](https://www.universityherald.com/articles/80380/20260623/princeton-university-now-requires-supervised-person-exams-amid-ai-cheating-concerns.htm)).
 - In one Brown University economics course, the take-home midterm averaged 96% and the supervised final 48.6%. That is a single
@@ -102,12 +104,13 @@ flowchart LR
   P --> S[analysis.py] --> O[charts, scenarios, results]
 ```
 
-**Only one source here has an open API.** "Live" means fetched when you run the script. It does not mean real time: IPEDS is
-annual and runs one to three years behind.
+**Two sources here have an open API.** "Live" means fetched when you run the script. It does not mean real time: IPEDS is
+annual and runs one to three years behind, and unemployment is monthly.
 
 | Source | Provides | Updated | Access |
 |---|---|---|---|
 | Urban Institute Education Data Portal (IPEDS) | Enrollment by college, level and residency | Annually | **Live API**, free, no key |
+| Bureau of Labor Statistics | Unemployment, graduates and all workers | Monthly | **Live API**, free, no key |
 | NCES Digest | Official enrollment by sector | Annually | Snapshot |
 | National Student Clearinghouse | Newest enrollment and majors | October, January, May | Snapshot |
 | IIE Open Doors | International students by level and country | November | Snapshot |
@@ -118,7 +121,7 @@ annual and runs one to three years behind.
 - API totals are checked against the official NCES table. If too many differ by more than 3%, the pull is rejected.
 - If the API fails, the last good pull is used and a warning is printed.
 - Every processed row says `live_api` or `snapshot` in its `access` column.
-- A free GitHub Action refreshes the live part monthly. Next releases are listed in [`data/raw/sources.csv`](data/raw/sources.csv).
+- A free GitHub Action refreshes IPEDS monthly, and another checks the live page daily. Next releases are listed in [`data/raw/sources.csv`](data/raw/sources.csv).
 
 ## 4. Who is losing students
 
@@ -152,16 +155,41 @@ nonprofit colleges announced closures in 2025, and one tracker already listed 15
 |---|---:|---:|---:|
 | India | 363,019 | 339,435 | -6.5% |
 | China | 265,919 | 254,458 | -4.3% |
-| South Korea | | 40,874 | -3% |
-| Canada | | 31,125 | +4% |
-| Nepal | | 29,058 | `[VERIFY]` |
-| Vietnam | | 27,257 | `[VERIFY]` |
-| Bangladesh | | 22,534 | +11.8% `[VERIFY]` |
+| South Korea | 42,293 | 40,874 | -3.4% |
+| Canada | 29,903 | 31,125 | +4.1% |
+| Nepal | 24,890 | 29,058 | +16.7% |
+| Vietnam | 25,584 | 27,257 | +6.5% |
+| Bangladesh | 20,156 | 22,534 | +11.8% |
 
 India's total hides the real shift: graduate students fell 34% while those working on OPT rose 27%. For fall 2026, colleges in
 an early survey report international enrollment down 9% and new students down 15%.
 
-## 5. What international students contribute
+## 5. Students coming to the US since 2015
+
+![New international, all international and all US students by year](output/06_students_since_2015.png)
+
+| School year | New international | Change | All international | All US students | International share |
+|---|---:|---:|---:|---:|---:|
+| 2015/16 | 300,743 |  | 1,043,839 | 20.3m | 5.2% |
+| 2016/17 | 290,836 | -3.3% | 1,078,822 | 20.2m | 5.3% |
+| 2017/18 | 271,738 | -6.6% | 1,094,792 | 19.8m | 5.5% |
+| 2018/19 | 269,383 | -0.9% | 1,095,299 | 19.8m | 5.5% |
+| 2019/20 | 267,712 | -0.6% | 1,075,496 | 19.7m | 5.5% |
+| 2020/21 | 145,528 | -45.6% | 914,095 | 19.7m | 4.6% |
+| 2021/22 | 261,961 | +80.0% | 948,519 | 20.3m | 4.7% |
+| 2022/23 | 298,523 | +14.0% | 1,057,188 | 19.0m | 5.6% |
+| 2023/24 | 298,705 | +0.1% | 1,126,690 | 18.9m | 5.9% |
+| 2024/25 | 277,118 | -7.2% | 1,177,766 | 19.2m | 6.1% |
+| 2025/26 | 228,123 | -17.7% | 1,146,163 | 19.0m | 6.0% |
+
+- **New arrivals are 24% below 2015/16,** and lower than in any year since except pandemic-hit 2020/21.
+- **The total hides this.** It is 10% higher than in 2015/16 because more graduates stay on to work (OPT).
+- **A monthly signal agrees.** Active student-visa records were 1.19 million in October 2026, down 7.1% in a year. These count records,
+  not enrollments.
+- These US totals come from Open Doors and differ slightly from the NCES count in section 4. Totals for 2020/21 to 2022/23 include
+  students studying online from abroad.
+
+## 6. What international students contribute
 
 ![Contribution, jobs and change by level](output/03_international_impact.png)
 
@@ -187,7 +215,7 @@ includes jobs created directly and indirectly.
 
 Doctoral students are the exception: many are funded by the university, so they bring research output more than tuition.
 
-## 6. What could happen next
+## 7. What could happen next
 
 ![Tuition and job losses in three scenarios](output/04_contraction_scenarios.png)
 
@@ -223,7 +251,7 @@ $$\text{Jobs lost}_n = \left[(C_0 - C_n) + T(S_0 - S_n)\right] \times \frac{3094
   master's students: about 67,000 fewer in one year, of whom some 15,000 to 27,000 might have become STEM workers `[EST]`.
 - **College towns.** Losses land where colleges are the main employer. This project has no town-level data, so it does not rank them.
 - **Closures.** A Philadelphia Fed study models up to 80 extra closures in a worst case. Secondary sources disagree on whether that is
-  a total or a yearly rate, so it is marked `[VERIFY]` and left out of the model.
+  a total or a yearly rate, so it is left out of the model.
 - **Wages.** Fewer graduates could raise the pay premium for a degree, while AI could lower it for entry-level work. This project does not
   estimate the net effect.
 
@@ -237,6 +265,7 @@ pip install -r requirements.txt
 python scripts/fetch_data.py            # live API plus snapshots
 python scripts/fetch_data.py --offline  # no internet needed
 python scripts/analysis.py              # results and charts in output/
+python scripts/update_live.py           # data for the live page
 python -m pytest                        # tests
 ```
 
@@ -246,8 +275,9 @@ rejects any value without one.
 ```text
 data/raw/         snapshots, source list, last API pull
 data/processed/   the four datasets used by the analysis
-scripts/          fetch_data.py, analysis.py
+scripts/          fetch_data.py, analysis.py, update_live.py
 output/           charts, scenarios.csv, results.md
+docs/             live page and its data
 tests/            data and model checks
 ```
 
@@ -255,7 +285,8 @@ tests/            data and model checks
 |---|---|
 | `REPORTED` / `DERIVED` | Published figure / arithmetic on published figures |
 | `[EST]` | An estimate, by the source or this project |
-| `[VERIFY]` | Missing, or needs a check against the original |
+| `NOT_FOUND` | No reliable published figure was found, so the value is left blank rather than guessed |
+| `UNCONFIRMED` | Published, but not checked against the original |
 | `primary` / `secondary` | From the organisation itself / through another publication |
 
 ## Limitations

@@ -9,6 +9,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import analysis as an
 import fetch_data as fd
+import update_live as ul
 
 
 @pytest.fixture(scope="module")
@@ -82,3 +83,15 @@ def test_scenarios_are_ordered(data):
 def test_class_index_reaches_the_wiche_projection():
     assert an.class_index(2025, an.ASSUMPTIONS) == 1
     assert an.class_index(2041, an.ASSUMPTIONS) == pytest.approx(0.87)
+
+
+def test_live_students_cover_every_year_since_2015():
+    s = ul.students()
+    assert all(len(v) >= 11 and min(v) == "2015/16" for v in s.values())
+    assert all(s["new_international"][y] < s["all_international"][y] < s["all_us"][y] for y in s["all_us"])
+
+
+def test_bls_reply_is_read():
+    row = lambda period, value: {"year": "2026", "period": period, "value": value}
+    reply = {"status": "REQUEST_SUCCEEDED", "Results": {"series": [{"data": [row("M11", "2.9"), row("M10", "-"), row("M13", "2.8")]}]}}
+    assert ul.parse_bls(json.dumps(reply).encode()) == {"2026-11": 2.9}
