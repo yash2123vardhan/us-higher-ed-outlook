@@ -23,11 +23,23 @@ jobs:
       - run: python scripts/analysis.py > /dev/null
       - name: Commit if the data changed
         run: |
-          mv fetch.log data/raw/last_fetch.log
-          git add data output
-          git diff --cached --quiet -- data && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Refresh enrollment data"
-          git pull --rebase
-          git push
+          mv fetch.log /tmp/last_fetch.log
+          [ -f data/raw/ipeds_live.csv ] && cp data/raw/ipeds_live.csv /tmp/
+          # The fetch is slow, so main may have moved. Rebuild on the newest version instead of merging generated files.
+          for attempt in 1 2 3; do
+            git fetch -q origin main
+            git reset -q --hard origin/main
+            [ -f /tmp/ipeds_live.csv ] && cp /tmp/ipeds_live.csv data/raw/
+            cp /tmp/last_fetch.log data/raw/last_fetch.log
+            python scripts/fetch_data.py --offline
+            python -m pytest -q
+            python scripts/analysis.py > /dev/null
+            git add data output
+            git diff --cached --quiet -- data && exit 0
+            git commit -q -m "Refresh enrollment data"
+            git push origin HEAD:main && exit 0
+            sleep 10
+          done
+          exit 1
