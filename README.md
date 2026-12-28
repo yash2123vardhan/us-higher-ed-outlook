@@ -9,7 +9,7 @@ Data to December 2026.
 
 ## Key findings
 
-1. **Enrollment is not falling overall today.** It fell about 12% from 2010 to 2022, then recovered. The National Student
+1. **Enrollment is not falling overall today.** It fell about 11% from 2010 to 2022, then recovered to 19.8 million in fall 2024 (official count). The National Student
    Clearinghouse counted 19.4 million students in fall 2025 (+1.0%), and fall 2026 is about flat (+0.2%, preliminary).
 2. **The sharp fall is in international master's students,** down 22% in 2025/26. The headline total fell only 2.7%, because
    more graduates stayed on to work (OPT, +14%).
@@ -119,20 +119,21 @@ annual and runs one to three years behind, and unemployment is monthly.
 | WICHE | High-school graduate projections | About every four years | Snapshot |
 
 - API totals are checked against the official NCES table. If too many differ by more than 3%, the pull is rejected.
+- The last pull covered 2010 to 2024, and every total was within 1.6% of the NCES table. The feed fills the years that table lacks.
 - If the API fails, the last good pull is used and a warning is printed.
 - Every processed row says `live_api` or `snapshot` in its `access` column.
 - A free GitHub Action refreshes IPEDS monthly, and another checks the live page daily. Next releases are listed in [`data/raw/sources.csv`](data/raw/sources.csv).
 
 ## 4. Who is losing students
 
-**By type of college, 2010 to 2021** (the last year in the sector table used)
+**By type of college, 2010 to 2024** (2024 comes from the live IPEDS feed)
 
-| Type | Fall 2010 | Fall 2021 | Change |
+| Type | Fall 2010 | Fall 2024 | Change |
 |---|---:|---:|---:|
-| Public 4-year | 7.92m | 9.07m | +14% |
+| Public 4-year | 7.92m | 9.85m | +24% |
 | Public 2-year | 7.22m | 4.48m | -38% |
-| Private nonprofit 4-year | 3.82m | 4.09m | +7% |
-| Private for-profit | 2.02m | 1.00m | -50% |
+| Private nonprofit 4-year | 3.82m | 4.30m | +12% |
+| Private for-profit | 2.02m | 1.10m | -46% |
 
 Some community colleges began offering bachelor's degrees and were reclassified as four-year, which exaggerates both public trends.
 
