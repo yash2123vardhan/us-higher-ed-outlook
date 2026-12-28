@@ -19,10 +19,12 @@ AGENT = "Mozilla/5.0 (compatible; source link checker for an open research proje
 
 
 def links(text: str) -> set[str]:
-    found = re.findall(r"https?://[^\s\"'<>|,;`\]\\{}]+", text)
+    found = re.findall(r"https?://[^\s\"'<>|,;`\\{}]+", text.replace("](", " "))
     out = set()
     for url in found:
-        while url.endswith((".", ":", "*")) or (url.endswith(")") and url.count(")") > url.count("(")):
+        while url.endswith((".", ":", "*")) or (
+                url.endswith(")") and url.count(")") > url.count("(")) or (
+                url.endswith("]") and url.count("]") > url.count("[")):
             url = url[:-1]
         out.add(url.split("#")[0])
     return out
