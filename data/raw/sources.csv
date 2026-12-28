@@ -1,0 +1,12 @@
+source,what_it_gives,update_frequency,access,latest_used,next_release,url
+Urban Institute Education Data Portal,"IPEDS enrolment by institution, level and residency","Annual, one to three years behind",live_api,Set by the API,Not announced,https://educationdata.urban.org/documentation/
+NCES Digest of Education Statistics,Official enrolment by sector,Annual,snapshot,"Fall 2021 by sector, fall 2023 total",Not announced,https://nces.ed.gov/programs/digest/
+National Student Clearinghouse,Newest enrolment and major trends,"October (preliminary), January (final), May (spring)",snapshot,Preliminary fall 2026,January 2027,https://nscresearchcenter.org/
+IIE Open Doors,International students by level and country,"Annual, mid-November",snapshot,2025/26,November 2027,https://opendoorsdata.org/
+NAFSA Economic Value Tool,International student spending and jobs,"Annual, mid-November",snapshot,2025/26,November 2027,https://www.nafsa.org/economicvalue
+Lumina Foundation-Gallup,Student views of AI and majors,"Annual survey, released in spring",snapshot,October 2025 survey,2027,https://news.gallup.com/poll/704087/college-students-weigh-impact-majors-careers.aspx
+Handshake,Graduating seniors and hiring managers,Irregular,snapshot,July 2025 survey,Not announced,https://joinhandshake.com/network-trends/
+WICHE Knocking at the College Door,High school graduate projections,About every four years,snapshot,December 2024,Not announced,https://www.wiche.edu/knocking/
+RAND American Youth Panel,Student AI use and beliefs,Several times a year,snapshot,December 2025 survey,Not announced,https://www.rand.org/pubs/research_reports/RRA4742-1.html
+Turnitin,Share of papers flagged as AI text,Occasional press releases,snapshot,February 2026,Not announced,https://www.turnitin.com/press/turnitin-data-shows-transparency-about-ai-use-benefits-students-and-educators
+Published experiments,Effect of AI on learning,Irregular,snapshot,December 2026,Not announced,https://arxiv.org/pdf/2607.08849

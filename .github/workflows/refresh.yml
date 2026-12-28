@@ -1,0 +1,33 @@
+name: Refresh data
+on:
+  schedule:
+    - cron: "41 3 5 * *"   # monthly; IPEDS itself changes about once a year
+  workflow_dispatch:
+  push:
+    paths: [scripts/**, data/raw/snapshot_*.csv, .github/workflows/refresh.yml]
+permissions:
+  contents: write
+concurrency: refresh
+jobs:
+  refresh:
+    runs-on: ubuntu-latest   # free in public repositories
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python scripts/fetch_data.py 2>&1 | tee fetch.log
+      - run: python -m pytest -q
+      - run: python scripts/analysis.py > /dev/null
+      - name: Commit if the data changed
+        run: |
+          mv fetch.log data/raw/last_fetch.log
+          git add data output
+          git diff --cached --quiet -- data && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh enrollment data"
+          git pull --rebase
+          git push

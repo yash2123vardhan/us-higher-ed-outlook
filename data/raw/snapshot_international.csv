@@ -1,0 +1,75 @@
+record_id,topic,entity,metric,period,value,unit,status,source_tier,source_name,source_date,source_url,notes
+I001,students,All international,students,2009/10,690923,students,REPORTED,primary,IIE Open Doors,2025-11,https://opendoorsdata.org/wp-content/uploads/2025/11/OD25_Intl-Student-Census_Tables.xlsx,Includes Optional Practical Training (OPT)
+I002,students,All international,students,2010/11,723277,students,REPORTED,primary,IIE Open Doors,2025-11,https://opendoorsdata.org/wp-content/uploads/2025/11/OD25_Intl-Student-Census_Tables.xlsx,Includes Optional Practical Training (OPT)
+I003,students,All international,students,2011/12,764495,students,REPORTED,primary,IIE Open Doors,2025-11,https://opendoorsdata.org/wp-content/uploads/2025/11/OD25_Intl-Student-Census_Tables.xlsx,Includes Optional Practical Training (OPT)
+I004,students,All international,students,2014/15,974926,students,REPORTED,primary,IIE Open Doors,2025-11,https://opendoorsdata.org/wp-content/uploads/2021/11/OD21_International_Student_Census.xlsx,Includes Optional Practical Training (OPT)
+I005,students,All international,students,2018/19,1095299,students,REPORTED,primary,IIE Open Doors,2025-11,https://opendoorsdata.org/wp-content/uploads/2025/11/Fast-Facts_2010-2024.pdf,Includes Optional Practical Training (OPT)
+I006,students,All international,students,2019/20,1075496,students,REPORTED,primary,IIE Open Doors,2025-11,https://opendoorsdata.org/wp-content/uploads/2025/11/Fast-Facts_2010-2024.pdf,Includes Optional Practical Training (OPT)
+I007,students,All international,students,2020/21,914095,students,REPORTED,primary,IIE Open Doors,2025-11,https://opendoorsdata.org/wp-content/uploads/2025/11/Fast-Facts_2010-2024.pdf,Includes Optional Practical Training (OPT)
+I008,students,All international,students,2021/22,948519,students,REPORTED,primary,IIE Open Doors,2025-11,https://opendoorsdata.org/wp-content/uploads/2025/11/Fast-Facts_2010-2024.pdf,Includes Optional Practical Training (OPT)
+I009,students,All international,students,2022/23,1057188,students,DERIVED,primary,IIE Open Doors,2024-11,https://opendoorsdata.org/wp-content/uploads/2024/11/OD24_Fast-Facts_2024-1.pdf,Sum of the four levels
+I010,students,All international,students,2023/24,,students,[VERIFY],,,,,Not located in a fetched table
+I011,students,All international,students,2024/25,1177766,students,REPORTED,secondary,IIE Open Doors 2026 via GSM Global News,2026-11-16,https://gsmglobalnews.com/article/d20261116-sub1774-opendoors26-1.html,
+I012,students,Undergraduate,students,2024/25,357231,students,REPORTED,primary,IIE Open Doors 2025,2025-11-17,https://opendoorsdata.org/wp-content/uploads/2025/11/OpenDoors25_PresentationPDF.pdf,
+I013,students,Graduate,students,2024/25,488481,students,REPORTED,primary,IIE Open Doors 2025,2025-11-17,https://opendoorsdata.org/wp-content/uploads/2025/11/OpenDoors25_PresentationPDF.pdf,
+I014,students,OPT,students,2024/25,294253,students,REPORTED,primary,IIE Open Doors 2025,2025-11-17,https://opendoorsdata.org/wp-content/uploads/2025/11/OpenDoors25_PresentationPDF.pdf,
+I015,students,All international,students,2025/26,1146163,students,REPORTED,primary,IIE Open Doors 2026,2026-11-16,https://opendoorsdata.org/wp-content/uploads/2026/11/OD26_Presentation_Print.pdf,
+I016,students,Undergraduate,students,2025/26,356165,students,REPORTED,primary,IIE Open Doors 2026,2026-11-16,https://opendoorsdata.org/wp-content/uploads/2026/11/OD26_Presentation_Print.pdf,
+I017,students,Graduate,students,2025/26,423078,students,REPORTED,primary,IIE Open Doors 2026,2026-11-16,https://opendoorsdata.org/wp-content/uploads/2026/11/OD26_Presentation_Print.pdf,
+I018,students,OPT,students,2025/26,335785,students,REPORTED,primary,IIE Open Doors 2026,2026-11-16,https://opendoorsdata.org/wp-content/uploads/2026/11/OD26_Presentation_Print.pdf,
+I019,students,New students,students,2025/26,228123,students,REPORTED,primary,IIE Open Doors 2026,2026-11-16,https://opendoorsdata.org/wp-content/uploads/2026/11/OD26_Presentation_Print.pdf,
+I020,students,Master's,students,2025/26,237655,students,REPORTED,secondary,IIE Open Doors 2026 via GSM Global News,2026-11-16,https://gsmglobalnews.com/article/d20261116-sub1774-opendoors26-1.html,
+I021,students,Doctoral,students,2025/26,158152,students,REPORTED,secondary,IIE Open Doors 2026 via GSM Global News,2026-11-16,https://gsmglobalnews.com/article/d20261116-sub1774-opendoors26-1.html,
+I022,change,Master's,yoy_pct,2025/26,-22,percent,REPORTED,secondary,IIE Open Doors 2026 via GSM Global News,2026-11-16,https://gsmglobalnews.com/article/d20261116-sub1774-opendoors26-1.html,
+I023,change,Doctoral,yoy_pct,2025/26,3.1,percent,REPORTED,secondary,IIE Open Doors 2026 via GSM Global News,2026-11-16,https://gsmglobalnews.com/article/d20261116-sub1774-opendoors26-1.html,
+I024,change,New students,yoy_pct,2025/26,-17.7,percent,REPORTED,secondary,IIE Open Doors 2026 via Day1CPT,2026-11-16,https://day1cpt.org/news/open-doors-2026-international-enrollment-drop,
+I025,change,New graduate students,yoy_pct,2025/26,-26,percent,REPORTED,secondary,IIE via ApplyBoard,2026-11,https://www.applyboard.com/applyinsights-article/new-international-student-enrolment-declined-in-the-us-in-2025-26-as-participation-in-opt-continued-to-grow,
+I026,change,New undergraduate students,yoy_pct,2025/26,-5,percent,REPORTED,secondary,IIE via ApplyBoard,2026-11,https://www.applyboard.com/applyinsights-article/new-international-student-enrolment-declined-in-the-us-in-2025-26-as-participation-in-opt-continued-to-grow,
+I027,change,All international,yoy_pct,2026/27,-9,percent,REPORTED,primary,IIE Fall 2026 Snapshot,2026-11-16,https://opendoorsdata.org/wp-content/uploads/2026/11/OD26_Presentation_Print.pdf,Preliminary: 809 institutions
+I028,change,New students,yoy_pct,2026/27,-15,percent,REPORTED,primary,IIE Fall 2026 Snapshot,2026-11-16,https://opendoorsdata.org/wp-content/uploads/2026/11/OD26_Presentation_Print.pdf,Preliminary: 809 institutions
+I029,country,India,students,2024/25,363019,students,REPORTED,primary,IIE Open Doors 2025,2025-11-17,https://tools.prnewswire.com/en-us/live/20823/release/20251117EN25334,
+I030,country,China,students,2024/25,265919,students,REPORTED,primary,IIE Open Doors 2025,2025-11-17,https://tools.prnewswire.com/en-us/live/20823/release/20251117EN25334,
+I031,country,India,students,2025/26,339435,students,REPORTED,primary,IIE Open Doors 2026,2026-11-16,https://opendoorsdata.org/wp-content/uploads/2026/11/OD26_Presentation_Print.pdf,
+I032,country,China,students,2025/26,254458,students,REPORTED,primary,IIE Open Doors 2026,2026-11-16,https://opendoorsdata.org/wp-content/uploads/2026/11/OD26_Presentation_Print.pdf,
+I033,country,South Korea,students,2025/26,40874,students,REPORTED,primary,IIE Open Doors 2026,2026-11-16,https://opendoorsdata.org/wp-content/uploads/2026/11/OD26_Presentation_Print.pdf,
+I034,country,Canada,students,2025/26,31125,students,REPORTED,primary,IIE Open Doors 2026,2026-11-16,https://opendoorsdata.org/wp-content/uploads/2026/11/OD26_Presentation_Print.pdf,
+I035,country,Nepal,students,2025/26,29058,students,REPORTED,primary,IIE Open Doors 2026,2026-11-16,https://opendoorsdata.org/wp-content/uploads/2026/11/OD26_Presentation_Print.pdf,
+I036,country,Vietnam,students,2025/26,27257,students,REPORTED,primary,IIE Open Doors 2026,2026-11-16,https://opendoorsdata.org/wp-content/uploads/2026/11/OD26_Presentation_Print.pdf,
+I037,country,Bangladesh,students,2025/26,22534,students,REPORTED,primary,IIE Open Doors 2026,2026-11-16,https://opendoorsdata.org/wp-content/uploads/2026/11/OD26_Presentation_Print.pdf,
+I038,country,South Korea,yoy_pct,2025/26,-3,percent,REPORTED,primary,IIE Open Doors 2026,2026-11-16,https://opendoorsdata.org/wp-content/uploads/2026/11/OD26_Presentation_Print.pdf,
+I039,country,Canada,yoy_pct,2025/26,4,percent,REPORTED,primary,IIE Open Doors 2026,2026-11-16,https://opendoorsdata.org/wp-content/uploads/2026/11/OD26_Presentation_Print.pdf,
+I040,country,Nepal,yoy_pct,2025/26,,percent,[VERIFY],,,,,Change not located; check Open Doors tables
+I041,country,Vietnam,yoy_pct,2025/26,,percent,[VERIFY],,,,,Change not located; check Open Doors tables
+I042,country,Bangladesh,yoy_pct,2025/26,11.8,percent,[VERIFY],secondary,"Wikipedia, citing Open Doors",2026,https://en.wikipedia.org/wiki/International_students_in_the_United_States,Confirm in Open Doors tables
+I043,country,India: graduate students,yoy_pct,2025/26,-34,percent,REPORTED,secondary,IIE via MLQ,2026-11-16,https://mlq.ai/news/new-international-student-enrollment-at-us-colleges-falls-15-this-fall-after-an-18-drop-last-year/,
+I044,country,India: OPT,yoy_pct,2025/26,27,percent,REPORTED,secondary,IIE via MLQ,2026-11-16,https://mlq.ai/news/new-international-student-enrollment-at-us-colleges-falls-15-this-fall-after-an-18-drop-last-year/,
+I045,economy,United States,contribution,2023/24,43.8,USD_bn,REPORTED,secondary,NAFSA via StudyTravel,2025-11,https://studytravel.network/magazine/news/0/31799,"Spending on tuition and living costs, less US funding"
+I046,economy,United States,jobs_supported,2023/24,378175,jobs,REPORTED,secondary,NAFSA via StudyTravel,2025-11,https://studytravel.network/magazine/news/0/31799,
+I047,economy,United States,contribution,2024/25,42.9,USD_bn,REPORTED,primary,NAFSA,2025-11,https://www.nafsa.org/sites/default/files/media/document/EconValue2025_v01_11-12-2025.pdf,"Spending on tuition and living costs, less US funding"
+I048,economy,United States,jobs_supported,2024/25,355736,jobs,REPORTED,primary,NAFSA,2025-11,https://www.nafsa.org/sites/default/files/media/document/EconValue2025_v01_11-12-2025.pdf,
+I049,economy,United States,contribution,2025/26,39.9,USD_bn,REPORTED,primary,NAFSA,2026-11-16,https://www.nafsa.org/about/about-nafsa/international-students-contributed-399-billion-us-economy-2025-2026-fall-2026,"Spending on tuition and living costs, less US funding"
+I050,economy,United States,jobs_supported,2025/26,309409,jobs,REPORTED,primary,NAFSA,2026-11-16,https://www.nafsa.org/about/about-nafsa/international-students-contributed-399-billion-us-economy-2025-2026-fall-2026,
+I051,economy,United States,contribution_change,2026/27,-2.4,USD_bn,[EST],primary,NAFSA,2026-11-16,https://www.nafsa.org/about/about-nafsa/international-students-contributed-399-billion-us-economy-2025-2026-fall-2026,NAFSA estimate from the fall 2026 snapshot
+I052,economy,United States,jobs_change,2026/27,-31000,jobs,[EST],primary,NAFSA,2026-11-16,https://www.nafsa.org/about/about-nafsa/international-students-contributed-399-billion-us-economy-2025-2026-fall-2026,"More than 31,000"
+I053,state,California,contribution,2024/25,6.3,USD_bn,REPORTED,secondary,NAFSA via StudyTravel,2025-11,https://studytravel.network/magazine/news/0/31799,
+I054,state,California,contribution_change,2026/27,-352.2,USD_mn,[EST],secondary,NAFSA via The Hawk,2026-11-16,https://www.thehawk.in/news/world/america/us-faces-24bn-hit-from-foreign-student-decline,NAFSA estimate
+I055,state,California,contribution,2025/26,,USD_bn,[VERIFY],,,,,Same top five confirmed by NAFSA; dollar figure not located
+I056,state,New York,contribution,2024/25,5.9,USD_bn,REPORTED,secondary,NAFSA via StudyTravel,2025-11,https://studytravel.network/magazine/news/0/31799,
+I057,state,New York,contribution_change,2026/27,-334.0,USD_mn,[EST],secondary,NAFSA via The Hawk,2026-11-16,https://www.thehawk.in/news/world/america/us-faces-24bn-hit-from-foreign-student-decline,NAFSA estimate
+I058,state,New York,contribution,2025/26,,USD_bn,[VERIFY],,,,,Same top five confirmed by NAFSA; dollar figure not located
+I059,state,Massachusetts,contribution,2024/25,3.6,USD_bn,REPORTED,secondary,NAFSA via StudyTravel,2025-11,https://studytravel.network/magazine/news/0/31799,
+I060,state,Massachusetts,contribution_change,2026/27,-195.9,USD_mn,[EST],secondary,NAFSA via The Hawk,2026-11-16,https://www.thehawk.in/news/world/america/us-faces-24bn-hit-from-foreign-student-decline,NAFSA estimate
+I061,state,Massachusetts,contribution,2025/26,,USD_bn,[VERIFY],,,,,Same top five confirmed by NAFSA; dollar figure not located
+I062,state,Texas,contribution,2024/25,2.5,USD_bn,REPORTED,secondary,NAFSA via StudyTravel,2025-11,https://studytravel.network/magazine/news/0/31799,
+I063,state,Texas,contribution_change,2026/27,-137.0,USD_mn,[EST],secondary,NAFSA via The Hawk,2026-11-16,https://www.thehawk.in/news/world/america/us-faces-24bn-hit-from-foreign-student-decline,NAFSA estimate
+I064,state,Texas,contribution,2025/26,,USD_bn,[VERIFY],,,,,Same top five confirmed by NAFSA; dollar figure not located
+I065,state,Illinois,contribution,2024/25,2.4,USD_bn,REPORTED,secondary,NAFSA via StudyTravel,2025-11,https://studytravel.network/magazine/news/0/31799,
+I066,state,Illinois,contribution_change,2026/27,-136.6,USD_mn,[EST],secondary,NAFSA via The Hawk,2026-11-16,https://www.thehawk.in/news/world/america/us-faces-24bn-hit-from-foreign-student-decline,NAFSA estimate
+I067,state,Illinois,contribution,2025/26,,USD_bn,[VERIFY],,,,,Same top five confirmed by NAFSA; dollar figure not located
+I068,subsidy,Public universities,international_share_of_tuition,2016,12,percent,REPORTED,primary,"Chen, EdWorkingPaper",n.d.,https://edworkingpapers.com/sites/default/files/Chen_EdExports_EdWorkingPaper%20v3.pdf,Net of aid; above 30 percent at some institutions
+I069,subsidy,Public research universities,foreign_enrollment_response_to_10pct_state_cut,1996-2012,16,percent,REPORTED,primary,"Bound, Braga, Khanna and Turner, AEJ: Economic Policy 12(1)",2020-02,https://www.econgaurav.com/papers/Passage_to_America.pdf,
+I070,talent,Computer science PhDs,international_share,2025,54.9,percent,REPORTED,primary,Hoover Institution / Stanford HAI,2026-09,https://hoover-s3-website.s3.us-west-2.amazonaws.com/s3fs-public/research/docs/Hoover_HAI_TalentReport_Final.pdf,
+I071,talent,Engineering PhDs,international_share,2025,54.7,percent,REPORTED,primary,Hoover Institution / Stanford HAI,2026-09,https://hoover-s3-website.s3.us-west-2.amazonaws.com/s3fs-public/research/docs/Hoover_HAI_TalentReport_Final.pdf,
+I072,talent,Mathematics PhDs,international_share,2025,52.8,percent,REPORTED,primary,Hoover Institution / Stanford HAI,2026-09,https://hoover-s3-website.s3.us-west-2.amazonaws.com/s3fs-public/research/docs/Hoover_HAI_TalentReport_Final.pdf,
+I073,talent,STEM doctorates on temporary visas,five_year_stay_rate,2023,73,percent,REPORTED,primary,National Science Board NSB-2026-1,2026,https://files.eric.ed.gov/fulltext/ED679874.pdf,
+I074,talent,All international students,stem_share,2025/26,57,percent,REPORTED,primary,IIE Open Doors 2026,2026-11-16,https://opendoorsdata.org/wp-content/uploads/2026/11/OD26_Presentation_Print.pdf,
