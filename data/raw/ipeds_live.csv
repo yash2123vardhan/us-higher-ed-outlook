@@ -1,0 +1,151 @@
+entity,metric,period,value,fetched
+All institutions,fall_headcount,2010,21085835,2026-12-28
+Graduate,fall_headcount,2010,2953797,2026-12-28
+Undergraduate,fall_headcount,2010,18132038,2026-12-28
+Private for-profit,fall_headcount,2010,2038367,2026-12-28
+Private nonprofit 4-year,fall_headcount,2010,3840688,2026-12-28
+Public 2-year,fall_headcount,2010,7246115,2026-12-28
+Public 4-year,fall_headcount,2010,7927744,2026-12-28
+All institutions,nonresident_headcount,2010,705162,2026-12-28
+Graduate,nonresident_headcount,2010,309961,2026-12-28
+Undergraduate,nonresident_headcount,2010,395201,2026-12-28
+All institutions,fall_headcount,2011,21044012,2026-12-28
+Graduate,fall_headcount,2011,2950211,2026-12-28
+Undergraduate,fall_headcount,2011,18093801,2026-12-28
+Private for-profit,fall_headcount,2011,1973195,2026-12-28
+Private nonprofit 4-year,fall_headcount,2011,3902123,2026-12-28
+Public 2-year,fall_headcount,2011,7076937,2026-12-28
+Public 4-year,fall_headcount,2011,8051862,2026-12-28
+All institutions,nonresident_headcount,2011,740253,2026-12-28
+Graduate,nonresident_headcount,2011,318655,2026-12-28
+Undergraduate,nonresident_headcount,2011,421598,2026-12-28
+All institutions,fall_headcount,2012,20672785,2026-12-28
+Graduate,fall_headcount,2012,2925695,2026-12-28
+Undergraduate,fall_headcount,2012,17747090,2026-12-28
+Private for-profit,fall_headcount,2012,1813624,2026-12-28
+Private nonprofit 4-year,fall_headcount,2012,3929350,2026-12-28
+Public 2-year,fall_headcount,2012,6795468,2026-12-28
+Public 4-year,fall_headcount,2012,8096493,2026-12-28
+All institutions,nonresident_headcount,2012,784071,2026-12-28
+Graduate,nonresident_headcount,2012,334610,2026-12-28
+Undergraduate,nonresident_headcount,2012,449461,2026-12-28
+All institutions,fall_headcount,2013,20423815,2026-12-28
+Graduate,fall_headcount,2013,2917677,2026-12-28
+Undergraduate,fall_headcount,2013,17506138,2026-12-28
+Private for-profit,fall_headcount,2013,1662586,2026-12-28
+Private nonprofit 4-year,fall_headcount,2013,3975276,2026-12-28
+Public 2-year,fall_headcount,2013,6626924,2026-12-28
+Public 4-year,fall_headcount,2013,8126564,2026-12-28
+All institutions,nonresident_headcount,2013,841503,2026-12-28
+Graduate,nonresident_headcount,2013,358987,2026-12-28
+Undergraduate,nonresident_headcount,2013,482516,2026-12-28
+All institutions,fall_headcount,2014,20256345,2026-12-28
+Graduate,fall_headcount,2014,2931850,2026-12-28
+Undergraduate,fall_headcount,2014,17324495,2026-12-28
+Private for-profit,fall_headcount,2014,1560189,2026-12-28
+Private nonprofit 4-year,fall_headcount,2014,4003838,2026-12-28
+Public 2-year,fall_headcount,2014,6398075,2026-12-28
+Public 4-year,fall_headcount,2014,8263693,2026-12-28
+All institutions,nonresident_headcount,2014,918760,2026-12-28
+Graduate,nonresident_headcount,2014,390892,2026-12-28
+Undergraduate,nonresident_headcount,2014,527868,2026-12-28
+All institutions,fall_headcount,2015,20032995,2026-12-28
+Graduate,fall_headcount,2015,2957412,2026-12-28
+Undergraduate,fall_headcount,2015,17075583,2026-12-28
+Private for-profit,fall_headcount,2015,1353725,2026-12-28
+Private nonprofit 4-year,fall_headcount,2015,4048657,2026-12-28
+Public 2-year,fall_headcount,2015,6224726,2026-12-28
+Public 4-year,fall_headcount,2015,8355526,2026-12-28
+All institutions,nonresident_headcount,2015,983043,2026-12-28
+Graduate,nonresident_headcount,2015,418866,2026-12-28
+Undergraduate,nonresident_headcount,2015,564177,2026-12-28
+All institutions,fall_headcount,2016,19891989,2026-12-28
+Graduate,fall_headcount,2016,2988176,2026-12-28
+Undergraduate,fall_headcount,2016,16903813,2026-12-28
+Private for-profit,fall_headcount,2016,1188382,2026-12-28
+Private nonprofit 4-year,fall_headcount,2016,4057964,2026-12-28
+Public 2-year,fall_headcount,2016,5846839,2026-12-28
+Public 4-year,fall_headcount,2016,8747894,2026-12-28
+All institutions,nonresident_headcount,2016,998670,2026-12-28
+Graduate,nonresident_headcount,2016,429395,2026-12-28
+Undergraduate,nonresident_headcount,2016,569275,2026-12-28
+All institutions,fall_headcount,2017,19811218,2026-12-28
+Graduate,fall_headcount,2017,3020336,2026-12-28
+Undergraduate,fall_headcount,2017,16790882,2026-12-28
+Private for-profit,fall_headcount,2017,1103449,2026-12-28
+Private nonprofit 4-year,fall_headcount,2017,4082873,2026-12-28
+Public 2-year,fall_headcount,2017,5717460,2026-12-28
+Public 4-year,fall_headcount,2017,8858727,2026-12-28
+All institutions,nonresident_headcount,2017,1000429,2026-12-28
+Graduate,nonresident_headcount,2017,427105,2026-12-28
+Undergraduate,nonresident_headcount,2017,573324,2026-12-28
+All institutions,fall_headcount,2018,19692913,2026-12-28
+Graduate,fall_headcount,2018,3053306,2026-12-28
+Undergraduate,fall_headcount,2018,16639607,2026-12-28
+Private for-profit,fall_headcount,2018,989155,2026-12-28
+Private nonprofit 4-year,fall_headcount,2018,4114192,2026-12-28
+Public 2-year,fall_headcount,2018,5556085,2026-12-28
+Public 4-year,fall_headcount,2018,8987754,2026-12-28
+All institutions,nonresident_headcount,2018,990529,2026-12-28
+Graduate,nonresident_headcount,2018,426332,2026-12-28
+Undergraduate,nonresident_headcount,2018,564197,2026-12-28
+All institutions,fall_headcount,2019,19679311,2026-12-28
+Graduate,fall_headcount,2019,3094073,2026-12-28
+Undergraduate,fall_headcount,2019,16585238,2026-12-28
+Private for-profit,fall_headcount,2019,998959,2026-12-28
+Private nonprofit 4-year,fall_headcount,2019,4129643,2026-12-28
+Public 2-year,fall_headcount,2019,5398099,2026-12-28
+Public 4-year,fall_headcount,2019,9107642,2026-12-28
+All institutions,nonresident_headcount,2019,975202,2026-12-28
+Graduate,nonresident_headcount,2019,428135,2026-12-28
+Undergraduate,nonresident_headcount,2019,547067,2026-12-28
+All institutions,fall_headcount,2020,19071778,2026-12-28
+Graduate,fall_headcount,2020,3169575,2026-12-28
+Undergraduate,fall_headcount,2020,15902203,2026-12-28
+Private for-profit,fall_headcount,2020,1032815,2026-12-28
+Private nonprofit 4-year,fall_headcount,2020,4131670,2026-12-28
+Public 2-year,fall_headcount,2020,4705308,2026-12-28
+Public 4-year,fall_headcount,2020,9169445,2026-12-28
+All institutions,nonresident_headcount,2020,849160,2026-12-28
+Graduate,nonresident_headcount,2020,381400,2026-12-28
+Undergraduate,nonresident_headcount,2020,467760,2026-12-28
+All institutions,fall_headcount,2021,18743711,2026-12-28
+Graduate,fall_headcount,2021,3246836,2026-12-28
+Undergraduate,fall_headcount,2021,15496875,2026-12-28
+Private for-profit,fall_headcount,2021,1015177,2026-12-28
+Private nonprofit 4-year,fall_headcount,2021,4146270,2026-12-28
+Public 2-year,fall_headcount,2021,4484018,2026-12-28
+Public 4-year,fall_headcount,2021,9070426,2026-12-28
+All institutions,nonresident_headcount,2021,884865,2026-12-28
+Graduate,nonresident_headcount,2021,435257,2026-12-28
+Undergraduate,nonresident_headcount,2021,449608,2026-12-28
+All institutions,fall_headcount,2022,18650888,2026-12-28
+Graduate,fall_headcount,2022,3215098,2026-12-28
+Undergraduate,fall_headcount,2022,15435790,2026-12-28
+Private for-profit,fall_headcount,2022,991722,2026-12-28
+Private nonprofit 4-year,fall_headcount,2022,4133760,2026-12-28
+Public 2-year,fall_headcount,2022,4454407,2026-12-28
+Public 4-year,fall_headcount,2022,9044906,2026-12-28
+All institutions,nonresident_headcount,2022,969226,2026-12-28
+Graduate,nonresident_headcount,2022,515721,2026-12-28
+Undergraduate,nonresident_headcount,2022,453505,2026-12-28
+All institutions,fall_headcount,2023,19131197,2026-12-28
+Graduate,fall_headcount,2023,3246916,2026-12-28
+Undergraduate,fall_headcount,2023,15884281,2026-12-28
+Private for-profit,fall_headcount,2023,1049586,2026-12-28
+Private nonprofit 4-year,fall_headcount,2023,4225040,2026-12-28
+Public 2-year,fall_headcount,2023,4515002,2026-12-28
+Public 4-year,fall_headcount,2023,9314308,2026-12-28
+All institutions,nonresident_headcount,2023,1023160,2026-12-28
+Graduate,nonresident_headcount,2023,565142,2026-12-28
+Undergraduate,nonresident_headcount,2023,458018,2026-12-28
+All institutions,fall_headcount,2024,19760570,2026-12-28
+Graduate,fall_headcount,2024,3309554,2026-12-28
+Undergraduate,fall_headcount,2024,16451016,2026-12-28
+Private for-profit,fall_headcount,2024,1099617,2026-12-28
+Private nonprofit 4-year,fall_headcount,2024,4297719,2026-12-28
+Public 2-year,fall_headcount,2024,4479045,2026-12-28
+Public 4-year,fall_headcount,2024,9853705,2026-12-28
+All institutions,nonresident_headcount,2024,1048053,2026-12-28
+Graduate,nonresident_headcount,2024,558911,2026-12-28
+Undergraduate,nonresident_headcount,2024,489142,2026-12-28

@@ -1,0 +1,21 @@
+Fetching IPEDS from the Education Data Portal...
+  2010: ok
+  2011: ok
+  2012: ok
+  2013: ok
+  2014: ok
+  2015: ok
+  2016: ok
+  2017: ok
+  2018: ok
+  2019: ok
+  2020: ok
+  2021: ok
+  2022: ok
+  2023: ok
+  2024: ok
+  2025: not available (HTTPError: HTTP Error 500: Internal Server Error)
+enrollment_trends.csv: 192 rows (90 live, 3 not found)
+international_contribution.csv: 106 rows (0 live, 5 not found)
+student_ai_mindset.csv: 24 rows (0 live, 3 not found)
+ai_use_and_learning.csv: 52 rows (0 live, 1 not found)
