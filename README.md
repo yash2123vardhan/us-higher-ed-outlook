@@ -87,7 +87,9 @@ and international applicants, or covers high-school students.
 **Use today**
 
 - 57% of college students use AI for coursework at least weekly and about 20% daily. 13% never do (Lumina-Gallup, October 2025).
-- Among students from middle school to college, homework use rose from 48% to 62% between May and December 2025 (RAND).
+- Among students from middle school to college, homework use rose from 48% to 62% between May and December 2025.
+  **Younger students drove this rise.** RAND says college use "remained relatively steady" but gives no college figure
+  ([source](https://www.rand.org/news/press/2026/03/student-use-of-ai-for-homework-rises-as-concerns-grow.html)).
 
 **Assignments**
 
@@ -119,7 +121,7 @@ and international applicants, or covers high-school students.
 | Survey of 666 people in the UK | Heavier AI users scored lower on critical thinking | Correlation only |
 
 - **The pattern:** asking AI for *answers* tends to replace thinking. Asking for *hints, feedback or practice* tends to support it.
-- **Students are worried.** 67% agree that more AI schoolwork harms critical thinking, up from 54% earlier in 2025. Non-users are more
+- **Students are worried.** In the same RAND survey (ages 12 to 29, not only college), 67% agree that more AI schoolwork harms critical thinking, up from 54% earlier in 2025. Non-users are more
   worried (78%) than users (60%).
 - **Positive averages may be inflated.** A December 2026 review found that correcting for unpublished results cut one estimate from
   0.84 to 0.08.
