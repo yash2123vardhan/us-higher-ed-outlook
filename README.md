@@ -14,7 +14,8 @@ This picture is redrawn from the newest data by a daily GitHub job. Student numb
 **Power BI version:** download the repository and open [`powerbi/HigherEdOutlook.pbip`](powerbi/HigherEdOutlook.pbip) in Power BI Desktop.
 It reads this repository online, so **Refresh** loads the newest figures. [How to open it and publish it](powerbi/README.md).
 
-The same data is on a web page in [`docs/index.html`](docs/index.html).
+**Interactive version:** [open it on Yash's portfolio](https://yash2123vardhan.notion.site/portfolio) to filter years, hide series and see every
+value. The file is [`docs/report.html`](docs/report.html). A simpler page is in [`docs/index.html`](docs/index.html).
 
 ![Enrollment since 2010, in total and by type of college](output/01_enrollment_by_sector.png)
 
@@ -267,6 +268,32 @@ $$\text{Jobs lost}_n = \left[(C_0 - C_n) + T(S_0 - S_n)\right] \times \frac{3094
 - **Wages.** Fewer graduates could raise the pay premium for a degree, while AI could lower it for entry-level work. This project does not
   estimate the net effect.
 
+## 8. Do the trends hold up?
+
+Ten patterns were tested against normal variation. P-values are adjusted for testing ten claims at once.
+
+| Claim | Size | Adjusted p | Result |
+|---|---:|---:|---|
+| Total enrollment changed direction after 2022 | -1.0% a year before, +2.9% after | 0.044 | **Supported** |
+| Public four-year colleges outgrew two-year colleges | +4.9 points a year | < 0.001 | **Supported** |
+| Students say peers paste AI text far more than they do | +41.7 points | < 0.001 | **Supported** |
+| Students say peers draft essays with AI far more than they do | +31.5 points | < 0.001 | **Supported** |
+| Non-users worry more than users that AI harms critical thinking | +18 points | < 0.001 | **Supported** |
+| Men changed major because of AI more than women | +9 points | < 0.001 | **Supported** |
+| Graduate unemployment is higher after ChatGPT than overall unemployment explains | +0.25 points | 0.040 | **Weak** |
+| The 2025/26 fall in new international students is unusual | -17.7% | 0.195 | **Not shown** |
+| International graduate enrollment outgrew undergraduate, 2010-2024 | +2.8 points a year | 0.223 | **Not shown** |
+| Unemployment at ages 20 to 24 is higher than overall unemployment explains | +0.25 points | 0.223 | **Not shown** |
+
+- **"Supported" does not mean AI caused it.** These tests only ask whether a pattern is too large to be chance.
+- **"Weak" graduate result:** it shrinks to +0.09 points (p = 0.10) when the comparison starts in 2018 instead of 2015.
+- **"Not shown" does not mean false.** The fall in new international students is a real count. Seven normal years are too few to prove that
+  a fall this size is rare.
+- **Cannot be tested with this data:** that AI caused the fall in computer science, that AI use causes cheating, that homework use truly rose
+  from 48% to 62%, and that AI weakens thinking in the long run.
+
+Methods and limits for every test are in [`output/trend_tests.csv`](output/trend_tests.csv) and [`scripts/trend_tests.py`](scripts/trend_tests.py).
+
 ## Run it
 
 ```bash
@@ -279,6 +306,8 @@ python scripts/fetch_data.py --offline  # no internet needed
 python scripts/analysis.py              # results and charts in output/
 python scripts/update_live.py           # data for the live page
 python scripts/live_report.py           # picture at the top of this page
+python scripts/trend_tests.py           # tests of the main trends
+python scripts/build_report.py          # interactive report
 python -m pytest                        # tests
 ```
 

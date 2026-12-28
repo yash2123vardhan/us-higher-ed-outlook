@@ -317,7 +317,7 @@ def chart_ai_use(use: pd.DataFrame) -> None:
         v = [get(use, who, k, "2026") for k in names]
         left.barh(y + off, v, height=0.36, color=color, label=label)
         for yi, x in zip(y + off, v):
-            left.text(x + 1, yi, f"{x:.0f}%", va="center")
+            left.text(x + 1, yi, f"{int(x + 0.5)}%", va="center")
     left.set_yticks(y, list(names.values()), color=INK)
     left.set_xlim(0, 72)
     left.set_xticks([])

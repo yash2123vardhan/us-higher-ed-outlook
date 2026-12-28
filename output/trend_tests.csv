@@ -1,0 +1,15 @@
+claim,result,effect,ci_low,ci_high,p_value,p_adjusted,method,main_limit
+The 2025/26 fall in new international students is unusual,Not shown,-17.7% against a past average of -0.7%,,,0.0649,0.1947,Prediction test against earlier yearly changes,The fall is a real count. Only 7 normal years show what is usual; pandemic years are left out
+Total enrollment changed direction after 2022,Supported,"-1.0% a year to 2022, +2.9% after",,,0.011,0.044,Exact permutation test on yearly growth,"Only two years of recovery, and the test treats years as independent"
+Public four-year colleges outgrew two-year colleges,Supported,+4.9 points a year,,,0.0001,0.0007,Exact sign-flip test on paired yearly growth,"Some two-year colleges were reclassified as four-year, which enlarges the gap"
+International graduate enrollment outgrew undergraduate,Not shown,+2.8 points a year,,,0.1976,0.2227,Exact sign-flip test on paired yearly growth,"Data end in fall 2024, before the 2025/26 fall"
+Graduate unemployment is higher after ChatGPT than overall unemployment explains,Weak,+0.25 points; +0.09 against 2018-2019 only (p = 0.10),0.07,0.44,0.008,0.0402,"Newey-West regression holding overall unemployment constant, 2015-2019 against December 2022 on",Timing only: interest rates and the post-pandemic job market changed too
+Unemployment at ages 20 to 24 is higher after ChatGPT than overall unemployment explains,Not shown,+0.25 points; +0.15 against 2018-2019 only (p = 0.26),-0.06,0.57,0.1114,0.2227,"Newey-West regression holding overall unemployment constant, 2015-2019 against December 2022 on",Timing only: interest rates and the post-pandemic job market changed too
+Students say peers paste AI text far more than they do,Supported,+41.7 points,34.95,48.45,0.0,0.0,Same-respondent test with the largest possible error,Self-reported; neither answer is the true rate
+Students say peers draft essays with AI far more than they do,Supported,+31.5 points,23.46,39.54,0.0,0.0,Same-respondent test with the largest possible error,Self-reported; neither answer is the true rate
+Non-users worry more than users that AI harms critical thinking,Supported,+18 points,10.71,25.29,0.0,0.0,"Two-group test, group sizes estimated","Group sizes estimated from the 62% who use AI; a belief, not a measured effect"
+Men changed major because of AI more than women,Supported,+9 points,5.23,12.77,0.0,0.0,"Two-group test, cautious group sizes","Assumes only 30% of respondents were men, because the split was not found"
+AI caused the fall in computer science enrollment,Cannot be tested,,,,,,,Needs enrollment by major over many years. Only two yearly changes are in the data
+AI use causes cheating,Cannot be tested,,,,,,,"The survey compares different students at one time, so it cannot show cause"
+Homework use rose from 48% to 62%,Cannot be tested,,,,,,,The sample size of the May 2025 survey was not found
+AI weakens thinking in the long run,Cannot be tested,,,,,,,No study in the data follows students for years

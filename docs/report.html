@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>US higher education: interactive report</title>
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#191919;--muted:#666;--line:#e7e7e7;--soft:#f5f5f5;--s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;--link:#1b64be}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#191919;--ink:#efefef;--muted:#a6a6a6;--line:#303030;--soft:#242424;--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--link:#6aabf1}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1160px;margin:0 auto;padding:16px}
+h1{font-size:1.3rem;margin:0 0 2px}h2{font-size:1rem;margin:0}
+p{margin:0}.muted{color:var(--muted);font-size:.87rem}a{color:var(--link)}
+[role=tablist]{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--line);margin:12px 0}
+[role=tab]{background:none;border:0;border-bottom:3px solid transparent;color:var(--muted);font:inherit;padding:9px 12px;cursor:pointer;white-space:nowrap}
+[role=tab][aria-selected=true]{color:var(--ink);border-color:var(--s1);font-weight:600}
+.filters{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-bottom:14px;min-height:36px}
+select,.btn{font:inherit;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:6px 10px}
+.btn{cursor:pointer}
+:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin-bottom:22px}
+.kpi b{display:block;font-size:1.75rem;line-height:1.2}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:28px}
+.legend{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 2px -8px}
+.legend button{background:none;border:0;color:var(--ink);font:inherit;font-size:.87rem;padding:5px 8px;cursor:pointer;display:flex;gap:7px;align-items:center;border-radius:6px}
+.legend button[aria-pressed=false]{opacity:.4;text-decoration:line-through}
+.legend i{width:14px;height:4px;border-radius:2px;background:var(--c)}
+svg{display:block;width:100%;overflow:visible}svg text{fill:var(--muted);font-size:12px}svg text.v{fill:var(--ink)}
+.hit{fill:transparent}.bar:hover,.bar:focus{opacity:.78;outline:none}
+#tip{position:fixed;pointer-events:none;background:var(--bg);border:1px solid var(--line);border-radius:8px;box-shadow:0 4px 18px #0003;padding:8px 11px;font-size:.87rem;display:none;z-index:5;max-width:270px}
+#tip div{display:flex;gap:8px;align-items:center}#tip i{width:12px;height:3px;background:var(--c)}
+.scroll{overflow-x:auto}.wide table{min-width:860px}table{border-collapse:collapse;width:100%;font-size:.9rem;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:500}
+td.r{white-space:nowrap;font-weight:600}
+footer{margin-top:24px;padding-top:12px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<main>
+  <h1>US higher education: interactive report</h1>
+  <p class="muted" id="status">Loading.</p>
+  <div role="tablist" id="tabs"></div>
+  <div class="filters" id="filters"></div>
+  <section id="page" role="tabpanel" tabindex="-1"></section>
+  <footer class="muted" id="foot"></footer>
+</main>
+<div id="tip" role="status"></div>
+<script type="application/json" id="copy">{"updated":"2026-12-28","new":{"2015/16":300743,"2016/17":290836,"2017/18":271738,"2018/19":269383,"2019/20":267712,"2020/21":145528,"2021/22":261961,"2022/23":298523,"2023/24":298705,"2024/25":277118,"2025/26":228123},"total":{"2015/16":1043839,"2016/17":1078822,"2017/18":1094792,"2018/19":1095299,"2019/20":1075496,"2020/21":914095,"2021/22":948519,"2022/23":1057188,"2023/24":1126690,"2024/25":1177766,"2025/26":1146163},"months":["2015-01","2015-02","2015-03","2015-04","2015-05","2015-06","2015-07","2015-08","2015-09","2015-10","2015-11","2015-12","2016-01","2016-02","2016-03","2016-04","2016-05","2016-06","2016-07","2016-08","2016-09","2016-10","2016-11","2016-12","2017-01","2017-02","2017-03","2017-04","2017-05","2017-06","2017-07","2017-08","2017-09","2017-10","2017-11","2017-12","2018-01","2018-02","2018-03","2018-04","2018-05","2018-06","2018-07","2018-08","2018-09","2018-10","2018-11","2018-12","2019-01","2019-02","2019-03","2019-04","2019-05","2019-06","2019-07","2019-08","2019-09","2019-10","2019-11","2019-12","2020-01","2020-02","2020-03","2020-04","2020-05","2020-06","2020-07","2020-08","2020-09","2020-10","2020-11","2020-12","2021-01","2021-02","2021-03","2021-04","2021-05","2021-06","2021-07","2021-08","2021-09","2021-10","2021-11","2021-12","2022-01","2022-02","2022-03","2022-04","2022-05","2022-06","2022-07","2022-08","2022-09","2022-10","2022-11","2022-12","2023-01","2023-02","2023-03","2023-04","2023-05","2023-06","2023-07","2023-08","2023-09","2023-10","2023-11","2023-12","2024-01","2024-02","2024-03","2024-04","2024-05","2024-06","2024-07","2024-08","2024-09","2024-10","2024-11","2024-12","2025-01","2025-02","2025-03","2025-04","2025-05","2025-06","2025-07","2025-08","2025-09","2025-11","2025-12","2026-01","2026-02","2026-03","2026-04","2026-05","2026-06","2026-07","2026-08","2026-09","2026-10","2026-11"],"unemployment":{"College graduates, 25+":[2.8,2.7,2.4,2.7,2.8,2.5,2.5,2.4,2.5,2.5,2.5,2.5,2.5,2.5,2.6,2.5,2.5,2.5,2.4,2.6,2.5,2.6,2.4,2.5,2.5,2.4,2.5,2.5,2.3,2.3,2.3,2.4,2.3,2.1,2.1,2.2,2.1,2.2,2.3,2.1,2.0,2.3,2.2,2.0,2.0,2.0,2.2,2.2,2.4,2.2,2.1,2.1,2.1,2.1,2.2,2.1,2.0,2.1,1.9,2.0,1.9,1.9,2.5,8.4,7.4,6.8,6.7,5.3,4.8,4.2,4.2,3.9,4.0,3.8,3.7,3.5,3.1,3.4,3.1,2.8,2.5,2.4,2.3,2.1,2.3,2.1,1.9,2.0,1.9,2.1,2.0,1.9,1.8,1.9,2.0,1.9,2.1,2.0,2.0,2.0,2.1,1.9,2.0,2.2,2.2,2.1,2.1,2.1,2.2,2.3,2.1,2.2,2.1,2.4,2.3,2.5,2.3,2.5,2.4,2.5,2.3,2.5,2.6,2.5,2.6,2.5,2.7,2.7,2.8,2.9,2.8,3.0,3.0,2.8,2.8,2.7,2.7,2.7,2.7,2.5,2.6,2.4],"Ages 20 to 24":[9.6,10.0,10.7,9.7,10.3,9.7,9.7,9.1,9.2,9.2,9.7,9.2,7.8,8.6,8.6,9.1,8.3,8.4,8.8,8.1,8.2,8.6,8.3,8.2,8.2,8.0,7.2,7.3,6.6,7.3,7.3,6.9,7.6,7.4,7.4,7.3,7.4,6.9,6.4,6.7,6.9,7.4,6.9,6.5,6.9,7.0,6.7,7.4,7.8,7.3,7.0,6.5,6.9,6.1,6.7,6.7,6.2,6.3,6.5,6.7,7.0,6.4,8.5,25.5,23.0,19.6,18.0,13.9,12.5,11.0,10.7,11.3,9.9,9.6,10.3,10.7,10.2,9.1,9.1,8.9,7.7,7.1,7.3,7.2,7.3,7.4,7.6,7.2,6.7,6.9,6.4,6.8,6.9,6.8,6.8,7.4,7.1,6.8,6.6,5.5,6.2,6.1,6.8,7.0,7.1,6.9,6.6,6.4,6.0,7.2,7.2,6.7,7.9,7.5,7.7,7.8,7.0,7.8,7.9,7.5,8.0,8.3,7.6,8.2,8.2,8.2,7.9,9.2,9.2,8.3,8.2,7.0,7.4,6.4,7.6,7.2,7.1,7.1,7.1,8.0,7.5,7.7],"All workers, 16+":[5.7,5.5,5.4,5.4,5.6,5.3,5.2,5.1,5.0,5.0,5.1,5.0,4.8,4.9,5.0,5.1,4.8,4.9,4.8,4.9,5.0,4.9,4.7,4.7,4.7,4.6,4.4,4.4,4.4,4.3,4.3,4.4,4.3,4.2,4.2,4.1,4.0,4.1,4.0,4.0,3.8,4.0,3.8,3.8,3.7,3.8,3.8,3.9,4.0,3.8,3.8,3.7,3.6,3.6,3.7,3.6,3.5,3.6,3.6,3.6,3.6,3.5,4.4,14.8,13.2,11.0,10.2,8.4,7.8,6.9,6.7,6.7,6.4,6.2,6.1,6.1,5.8,5.9,5.4,5.1,4.7,4.5,4.1,3.9,4.0,3.9,3.7,3.7,3.6,3.6,3.5,3.6,3.5,3.6,3.6,3.5,3.5,3.6,3.5,3.4,3.6,3.6,3.5,3.7,3.7,3.9,3.7,3.8,3.7,3.9,3.9,3.9,3.9,4.1,4.2,4.2,4.1,4.1,4.2,4.1,4.0,4.2,4.2,4.2,4.3,4.1,4.3,4.3,4.4,4.5,4.4,4.3,4.4,4.3,4.3,4.3,4.2,4.1,4.1,4.2,4.1,4.0]},"sectors":{"Public 4-year":{"2010":7924108,"2011":8048145,"2012":8092602,"2013":8120437,"2014":8257108,"2015":8348539,"2016":8742931,"2017":8854279,"2018":8983172,"2019":9102782,"2020":9163542,"2021":9065752,"2022":9044906,"2023":9314308,"2024":9853705},"Public 2-year":{"2010":7218063,"2011":7068158,"2012":6792065,"2013":6626411,"2014":6397552,"2015":6224304,"2016":5842909,"2017":5717460,"2018":5556085,"2019":5400865,"2020":4720914,"2021":4477772,"2022":4454407,"2023":4515002,"2024":4479045},"Private nonprofit 4-year":{"2010":3821799,"2011":3886964,"2012":3913690,"2013":3939199,"2014":3966873,"2015":4015882,"2016":4028401,"2017":4060094,"2018":4086674,"2019":4101882,"2020":4069000,"2021":4085530,"2022":4133760,"2023":4225040,"2024":4297719},"Private for-profit":{"2010":2022785,"2011":1967468,"2012":1808423,"2013":1658439,"2014":1557183,"2015":1349470,"2016":1182108,"2017":1097923,"2018":980309,"2019":991159,"2020":1041906,"2021":1003223,"2022":991722,"2023":1049586,"2024":1099617}},"split":{"2024/25":{"Undergraduate":357231,"Graduate":488481,"OPT":294253,"Non-degree":37801},"2025/26":{"Undergraduate":356165,"Graduate":423078,"OPT":335785,"Non-degree":31135}},"countries":{"India":[363019,339435],"China":[265919,254458],"South Korea":[42293,40874],"Canada":[29903,31125],"Nepal":[24890,29058],"Vietnam":[25584,27257],"Bangladesh":[20156,22534]},"tasks":{"Explain a concept":[61.0,58.4],"Make practice quizzes":[46.1,50.3],"Summarize readings":[39.3,59.7],"Draft essays":[23.0,54.5],"Get answers without understanding":[10.6,49.4],"Paste AI text with little editing":[8.0,49.7]},"effects":{"Learning, 14 experiments":[0.19,0.08,0.29],"Learning, instructor-built AI":[0.32,0.06,0.59],"Critical thinking, 26 studies":[0.544,0.314,0.775]},"tests":[{"claim":"The 2025/26 fall in new international students is unusual","result":"Not shown","effect":"-17.7% against a past average of -0.7%","p_adjusted":0.1947,"main_limit":"The fall is a real count. Only 7 normal years show what is usual; pandemic years are left out"},{"claim":"Total enrollment changed direction after 2022","result":"Supported","effect":"-1.0% a year to 2022, +2.9% after","p_adjusted":0.044,"main_limit":"Only two years of recovery, and the test treats years as independent"},{"claim":"Public four-year colleges outgrew two-year colleges","result":"Supported","effect":"+4.9 points a year","p_adjusted":0.0007,"main_limit":"Some two-year colleges were reclassified as four-year, which enlarges the gap"},{"claim":"International graduate enrollment outgrew undergraduate","result":"Not shown","effect":"+2.8 points a year","p_adjusted":0.2227,"main_limit":"Data end in fall 2024, before the 2025/26 fall"},{"claim":"Graduate unemployment is higher after ChatGPT than overall unemployment explains","result":"Weak","effect":"+0.25 points; +0.09 against 2018-2019 only (p = 0.10)","p_adjusted":0.0402,"main_limit":"Timing only: interest rates and the post-pandemic job market changed too"},{"claim":"Unemployment at ages 20 to 24 is higher after ChatGPT than overall unemployment explains","result":"Not shown","effect":"+0.25 points; +0.15 against 2018-2019 only (p = 0.26)","p_adjusted":0.2227,"main_limit":"Timing only: interest rates and the post-pandemic job market changed too"},{"claim":"Students say peers paste AI text far more than they do","result":"Supported","effect":"+41.7 points","p_adjusted":0.0,"main_limit":"Self-reported; neither answer is the true rate"},{"claim":"Students say peers draft essays with AI far more than they do","result":"Supported","effect":"+31.5 points","p_adjusted":0.0,"main_limit":"Self-reported; neither answer is the true rate"},{"claim":"Non-users worry more than users that AI harms critical thinking","result":"Supported","effect":"+18 points","p_adjusted":0.0,"main_limit":"Group sizes estimated from the 62% who use AI; a belief, not a measured effect"},{"claim":"Men changed major because of AI more than women","result":"Supported","effect":"+9 points","p_adjusted":0.0,"main_limit":"Assumes only 30% of respondents were men, because the split was not found"},{"claim":"AI caused the fall in computer science enrollment","result":"Cannot be tested","effect":null,"p_adjusted":null,"main_limit":"Needs enrollment by major over many years. Only two yearly changes are in the data"},{"claim":"AI use causes cheating","result":"Cannot be tested","effect":null,"p_adjusted":null,"main_limit":"The survey compares different students at one time, so it cannot show cause"},{"claim":"Homework use rose from 48% to 62%","result":"Cannot be tested","effect":null,"p_adjusted":null,"main_limit":"The sample size of the May 2025 survey was not found"},{"claim":"AI weakens thinking in the long run","result":"Cannot be tested","effect":null,"p_adjusted":null,"main_limit":"No study in the data follows students for years"}]}</script>
+<script>
+const LIVE="https://raw.githubusercontent.com/yash2123vardhan/us-higher-ed-outlook/main/docs/report.json";
+const $=i=>document.getElementById(i),NS="http://www.w3.org/2000/svg";
+let D=JSON.parse($("copy").textContent),tab="Overview",from=2015,to=2026,table=false,result="All",off=new Set();
+const el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
+const sv=(t,a,x)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;return e};
+const n0=v=>Math.round(v).toLocaleString("en-US"),sign=(v,d=1)=>(v>0?"+":v<0?"\u2212":"")+Math.abs(v).toFixed(d);
+const color=i=>`var(--s${i+1})`,short=v=>v>=1e6?(v/1e6).toFixed(1)+"m":v>=1e3?Math.round(v/1e3)+"k":String(v);
+const month=m=>new Date(m+"-15T12:00Z").toLocaleDateString("en-US",{month:"short",year:"numeric",timeZone:"UTC"});
+function tip(ev,head,rows){const t=$("tip");t.replaceChildren(el("div",head,"muted"));rows.forEach(([v,l,c])=>{const r=el("div"),k=el("i");k.style.setProperty("--c",c);r.append(k,el("b",v),el("span",l));t.append(r)});
+  t.style.display="block";const b=ev.target.getBoundingClientRect(),x=ev.clientX??b.left+b.width/2,y=ev.clientY??b.top;
+  t.style.left=Math.max(6,Math.min(x+14,innerWidth-t.offsetWidth-8))+"px";t.style.top=Math.max(6,Math.min(y+14,innerHeight-t.offsetHeight-8))+"px"}
+const hide=()=>$("tip").style.display="none";
+function nice(max){const p=10**Math.floor(Math.log10(max)),s=[1,2,2.5,5,10].map(k=>k*p/2).find(s=>max/s<=5)||p;return s}
+function card(title,note){const b=el("div");b.append(el("h2",title),el("p",note,"muted"));return b}
+function legend(names,box,toggle){const l=el("div",null,"legend");names.forEach((n,i)=>{const b=el(toggle?"button":"span"),k=el("i");k.style.setProperty("--c",color(i));b.append(k,n);
+  if(toggle){b.type="button";b.setAttribute("aria-pressed",!off.has(n));b.onclick=()=>{off.has(n)?off.delete(n):names.filter(x=>!off.has(x)).length>1&&off.add(n);draw()}}else b.style.cssText="display:flex;gap:7px;align-items:center;padding:5px 8px;font-size:.87rem";l.append(b)});box.append(l)}
+function makeTable(head,rows){const s=el("div",null,"scroll"),t=el("table"),h=el("tr");head.forEach(x=>h.append(el("th",x)));t.append(h);rows.forEach(r=>{const tr=el("tr");r.forEach(c=>tr.append(el("td",c)));t.append(tr)});s.append(t);return s}
+const width=()=>{const w=$("page").clientWidth;return w>=908?(w-28)/2:w};
+
+function lines(title,note,labels,series,fmt,full){
+  const box=card(title,note),names=Object.keys(series);if(names.length>1)legend(names,box,true);
+  if(table){box.append(makeTable(["Period",...names],labels.map((l,i)=>[l,...names.map(n=>series[n][i]==null?"":fmt(series[n][i]))]).reverse()));return box}
+  const W=full?$("page").clientWidth:width(),H=300,L=44,R=50,T=12,B=26,on=names.filter(n=>!off.has(n)),max=Math.max(...on.flatMap(n=>series[n].filter(v=>v!=null)))*1.05;
+  const x=i=>L+(W-L-R)*(labels.length<2?.5:i/(labels.length-1)),y=v=>T+(H-T-B)*(1-v/max),g=sv("svg",{viewBox:`0 0 ${W} ${H}`,height:H,role:"img","aria-label":title}),st=nice(max);
+  for(let v=0;v<=max;v+=st)g.append(sv("line",{x1:L,x2:W-R,y1:y(v),y2:y(v),stroke:"var(--line)"}),sv("text",{x:L-8,y:y(v)+4,"text-anchor":"end"},short(+v.toFixed(2))));
+  const every=Math.max(1,Math.ceil(labels.length/(W<520?4:6)));labels.forEach((l,i)=>{if(i%every===0&&(x(labels.length-1)-x(i)>40||i===labels.length-1))g.append(sv("text",{x:x(i),y:H-6,"text-anchor":"middle"},l))});
+  const ends=[];on.forEach(n=>{const c=color(names.indexOf(n)),pts=series[n].map((v,i)=>v==null?null:[x(i),y(v)]).filter(Boolean),last=series[n].findLastIndex(v=>v!=null);
+    g.append(sv("path",{d:"M"+pts.map(p=>p.map(q=>q.toFixed(1)).join(" ")).join("L"),fill:"none",stroke:c,"stroke-width":2.2,"stroke-linejoin":"round"}));ends.push([y(series[n][last]),fmt(series[n][last])])});
+  ends.sort((a,b)=>a[0]-b[0]).forEach((e,i)=>{if(i&&e[0]-ends[i-1][0]<14)e[0]=ends[i-1][0]+14;g.append(sv("text",{x:W-R+7,y:e[0]+4,class:"v"},/\d{4}/.test(e[1].replace(/,/g,""))?short(+e[1].replace(/,/g,"")):e[1]))});
+  const cross=sv("line",{y1:T,y2:H-B,stroke:"var(--muted)","stroke-width":1,visibility:"hidden"}),hit=sv("rect",{x:L,y:T,width:W-L-R,height:H-T-B,class:"hit",tabindex:0,"aria-label":title+". Use the arrow keys to read values."});let at=labels.length-1;
+  const show=ev=>{cross.setAttribute("x1",x(at));cross.setAttribute("x2",x(at));cross.setAttribute("visibility","visible");tip(ev,labels[at],on.filter(n=>series[n][at]!=null).map(n=>[fmt(series[n][at]),n,color(names.indexOf(n))]))},leave=()=>{cross.setAttribute("visibility","hidden");hide()};
+  hit.onpointermove=ev=>{const b=g.getBoundingClientRect(),q=(ev.clientX-b.left)*W/b.width;at=Math.max(0,Math.min(labels.length-1,Math.round((q-L)/(W-L-R)*(labels.length-1))));show(ev)};hit.onpointerleave=hit.onblur=leave;hit.onfocus=show;
+  hit.onkeydown=ev=>{const s={ArrowLeft:-1,ArrowRight:1}[ev.key];if(s){ev.preventDefault();at=Math.max(0,Math.min(labels.length-1,at+s));show(ev)}};
+  g.append(cross,hit);box.append(g);return box}
+
+function columns(title,note,data,fmt){const box=card(title,note),e=Object.entries(data);if(table){box.append(makeTable(["Period","Students"],e.map(([k,v])=>[k,fmt(v)]).reverse()));return box}
+  const W=width(),H=334,L=44,T=20,B=26,max=Math.max(...e.map(x=>x[1])),bw=(W-L)/e.length,y=v=>T+(H-T-B)*(1-v/max),g=sv("svg",{viewBox:`0 0 ${W} ${H}`,height:H,role:"group","aria-label":title}),st=nice(max);
+  for(let v=0;v<=max;v+=st)g.append(sv("line",{x1:L,x2:W,y1:y(v),y2:y(v),stroke:"var(--line)"}),sv("text",{x:L-8,y:y(v)+4,"text-anchor":"end"},short(v)));
+  const skip=Math.ceil(e.length*52/(W-L));
+  e.forEach(([k,v],i)=>{const w=Math.min(bw*.76,60),X=L+bw*i+(bw-w)/2,Y=y(v),h=H-B-Y,p=sv("path",{d:`M${X} ${H-B}v${-(h-4)}q0 -4 4 -4h${w-8}q4 0 4 4v${h-4}z`,fill:"var(--s1)",class:"bar",tabindex:0,role:"img","aria-label":`${k}: ${fmt(v)}`});
+    const s=ev=>tip(ev,k,[[fmt(v),i?sign(100*(v/e[i-1][1]-1))+"% on the year before":"","var(--s1)"]]);p.onpointermove=p.onfocus=s;p.onpointerleave=p.onblur=hide;g.append(p);
+    if(bw>34)g.append(sv("text",{x:X+w/2,y:Y-6,"text-anchor":"middle",class:"v"},short(v)));if(i%skip===0)g.append(sv("text",{x:X+w/2,y:H-6,"text-anchor":"middle"},k))});box.append(g);return box}
+
+function pairs(title,note,names,data,fmt){const box=card(title,note),e=Object.entries(data);legend(names,box,false);if(table){box.append(makeTable(["",...names],e.map(([k,v])=>[k,...v.map(fmt)])));return box}
+  const W=width(),row=50,H=e.length*row,L=Math.min(185,W*.4),R=58,max=Math.max(...e.flatMap(x=>x[1])),g=sv("svg",{viewBox:`0 0 ${W} ${H}`,height:H,role:"group","aria-label":title});
+  e.forEach(([k,v],i)=>{const words=k.split(" "),ls=[""];words.forEach(w=>{(ls.at(-1)+" "+w).length*6.6>L-10&&ls.at(-1)?ls.push(w):ls[ls.length-1]=(ls.at(-1)+" "+w).trim()});
+    ls.forEach((t,j)=>g.append(sv("text",{x:L-10,y:i*row+row/2+4+(j-(ls.length-1)/2)*14,"text-anchor":"end",class:"v"},t)));
+    v.forEach((q,j)=>{const w=Math.max(5,(W-L-R)*q/max),Y=i*row+6+j*20,p=sv("path",{d:`M${L} ${Y}h${w-4}q4 0 4 4v10q0 4 -4 4h${-(w-4)}z`,fill:color(j),class:"bar",tabindex:0,role:"img","aria-label":`${k}, ${names[j]}: ${fmt(q)}`});
+      p.onpointermove=p.onfocus=ev=>tip(ev,k,v.map((z,m)=>[fmt(z),names[m],color(m)]));p.onpointerleave=p.onblur=hide;g.append(p,sv("text",{x:L+w+7,y:Y+13,class:"v"},fmt(q)))})});box.append(g);return box}
+
+function effects(){const box=card("Effect of AI on learning and thinking","Standard deviations with 95% ranges for the average. Above zero means better results. Single critical-thinking studies vary far more: a new one could land between \u22120.59 and +1.68."),e=Object.entries(D.effects);if(table){box.append(makeTable(["Studies","Effect","Low","High"],e.map(([k,v])=>[k,...v.map(q=>sign(q,2))])));return box}
+  const W=width(),H=250,a=-.2,b=1,x=v=>12+(W-30)*(v-a)/(b-a),g=sv("svg",{viewBox:`0 0 ${W} ${H}`,height:H,role:"group","aria-label":"Effect of AI on learning"});
+  [0,.25,.5,.75,1].forEach(v=>g.append(sv("line",{x1:x(v),x2:x(v),y1:6,y2:H-26,stroke:v?"var(--line)":"var(--muted)"}),sv("text",{x:x(v),y:H-8,"text-anchor":"middle"},v)));
+  e.forEach(([k,[m,l,h]],i)=>{const Y=48+i*70,r=sv("rect",{x:x(l)-10,y:Y-16,width:x(h)-x(l)+20,height:32,class:"hit",tabindex:0,role:"img","aria-label":`${k}: ${sign(m,2)}`});r.onpointermove=r.onfocus=ev=>tip(ev,k,[[sign(m,2),`from ${sign(l,2)} to ${sign(h,2)}`,"var(--s1)"]]);r.onpointerleave=r.onblur=hide;
+    g.append(sv("text",{x:x(0)+8,y:Y-20,class:"v"},`${k}: ${sign(m,2)}`),sv("line",{x1:x(l),x2:x(h),y1:Y,y2:Y,stroke:"var(--s1)","stroke-width":3,"stroke-linecap":"round"}),sv("circle",{cx:x(m),cy:Y,r:6,fill:"var(--s1)",stroke:"var(--bg)","stroke-width":2}),r)});box.append(g);return box}
+
+const kpi=(v,l)=>{const k=el("div",null,"kpi");k.append(el("b",v),el("span",l,"muted"));return k};
+const inYears=o=>Object.fromEntries(Object.entries(o).filter(([k])=>+k.slice(0,4)>=from&&+k.slice(0,4)<=to));
+const PAGES={
+ "Overview":{years:true,src:"IIE Open Doors; Bureau of Labor Statistics (seasonally adjusted). BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov.",draw(p){
+  const s=inYears(D.new),k=Object.keys(s),a=k[0],z=k.at(-1),ix=D.months.map((m,i)=>i).filter(i=>+D.months[i].slice(0,4)>=from&&+D.months[i].slice(0,4)<=to),last=ix.at(-1),r=el("div",null,"kpis");
+  if(z){r.append(kpi(n0(s[z]),`new international students, ${z}`));if(a!==z)r.append(kpi(sign(100*(s[z]/s[a]-1),0)+"%",`change since ${a}`))}
+  if(last!=null)r.append(kpi(D.unemployment["College graduates, 25+"][last].toFixed(1)+"%",`graduate unemployment, ${month(D.months[last])}`),kpi(D.unemployment["Ages 20 to 24"][last].toFixed(1)+"%",`unemployment at ages 20 to 24, ${month(D.months[last])}`));
+  const g=el("div",null,"grid");if(z)g.append(columns("New international students each year","Updated each November. School years are placed by their first year.",s,n0));
+  if(last!=null)g.append(lines("Unemployment rate, %","Updated monthly. Select a name to hide or show it.",ix.map(i=>month(D.months[i])),Object.fromEntries(Object.entries(D.unemployment).map(([n,v])=>[n,ix.map(i=>v[i])])),v=>v.toFixed(1)));p.append(r,g)}},
+ "Colleges":{years:true,src:"NCES Digest; IPEDS through the Urban Institute. Some community colleges were reclassified as four-year, which exaggerates both public trends.",draw(p){
+  const ys=[...new Set(Object.values(D.sectors).flatMap(o=>Object.keys(o)))].sort().filter(y=>+y>=from&&+y<=to);if(!ys.length)return p.append(el("p","No college data for these years. The newest is fall 2024."));
+  const r=el("div",null,"kpis");Object.entries(D.sectors).forEach(([n,o])=>r.append(kpi(ys.length>1?sign(100*(o[ys.at(-1)]/o[ys[0]]-1),0)+"%":short(o[ys[0]]),ys.length>1?`${n}, ${ys[0]} to ${ys.at(-1)}`:n)));
+  p.append(r,lines("Students by type of college","Fall enrollment. Select a name to hide or show it.",ys,Object.fromEntries(Object.entries(D.sectors).map(([n,o])=>[n,ys.map(y=>o[y]??null)])),n0,true))}},
+ "International":{src:"IIE Open Doors. OPT means graduates working in the US on a student visa.",draw(p){
+  const y=Object.keys(D.split),sum=o=>Object.values(o).reduce((a,b)=>a+b),[a,b]=y.map(k=>D.split[k]),ch=(q,w)=>sign(100*(w/q-1))+"%",r=el("div",null,"kpis");
+  r.append(kpi(ch(sum(a),sum(b)),"all international students"),kpi(ch(sum(a)-a.OPT,sum(b)-b.OPT),"without graduates on OPT"),kpi(ch(a.Graduate,b.Graduate),"graduate students"),kpi(ch(a.OPT,b.OPT),"graduates working on OPT"));
+  p.append(el("p",`Change from ${y[0]} to ${y[1]}`,"muted"));const g=el("div",null,"grid");g.append(pairs("By level","The total hides a large fall in graduate students.",y,Object.fromEntries(Object.keys(a).map(k=>[k,[a[k],b[k]]])),n0),pairs("By country","Countries with a count in both years.",y,D.countries,n0));p.append(r,g)}},
+ "AI use":{src:"Sacerdote and Parris-Bacon, NBER 36021 (1,003 US students, self-reported); arXiv 2607.08849 and 2611.19099 (preprints); Educational Psychology Review 2026.",draw(p){
+  const g=el("div",null,"grid");g.append(pairs("What students use AI for, %","Students report much more misuse by others than by themselves.",["I do this","My peers do this"],D.tasks,v=>Math.round(v)+"%"),effects());p.append(g)}},
+ "Trend tests":{tests:true,src:"scripts/trend_tests.py in the project repository. Results are adjusted for testing several claims at once.",draw(p){
+  p.append(el("p","Is each pattern larger than normal variation? A supported pattern is real in the data, but no test here shows what caused it.","muted"));
+  p.append(makeTable(["Claim","Result","Size","Adjusted p","Main limit"],D.tests.filter(t=>result==="All"||t.result===result).map(t=>[t.claim,t.result,t.effect||"",t.p_adjusted==null?"":t.p_adjusted<.001?"< 0.001":t.p_adjusted.toFixed(3),t.main_limit])));p.lastChild.classList.add("wide");p.querySelectorAll("td:nth-child(2)").forEach(c=>c.className="r")}}
+};
+function pick(label,opts,val,fn){const l=el("label",label+" "),s=el("select");opts.forEach(o=>{const q=el("option",o);q.value=o;s.append(q)});s.value=val;s.onchange=()=>{fn(s.value);draw()};l.append(s);return l}
+function chrome(){const f=$("filters"),P=PAGES[tab],ys=Array.from({length:17},(_,i)=>2010+i);f.replaceChildren();
+  if(P.years)f.append(pick("From",ys,from,v=>{from=+v;if(to<from)to=from;chrome()}),pick("To",ys,to,v=>{to=+v;if(from>to)from=to;chrome()}));
+  if(P.tests)f.append(pick("Show",["All",...new Set(D.tests.map(t=>t.result))],result,v=>result=v));
+  else{const b=el("button",table?"Show charts":"Show tables","btn");b.type="button";b.onclick=()=>{table=!table;chrome();draw()};f.append(b)}}
+function tabs(){$("tabs").replaceChildren(...Object.keys(PAGES).map(t=>{const b=el("button",t);b.type="button";b.setAttribute("role","tab");b.setAttribute("aria-selected",t===tab);b.tabIndex=t===tab?0:-1;b.onclick=()=>{tab=t;off.clear();tabs();chrome();draw()};
+  b.onkeydown=e=>{const s={ArrowLeft:-1,ArrowRight:1}[e.key];if(s){const k=Object.keys(PAGES);tab=k[(k.indexOf(tab)+s+k.length)%k.length];off.clear();tabs();chrome();draw();$("tabs").querySelector("[aria-selected=true]").focus()}};return b}))}
+function draw(){hide();const p=$("page");p.replaceChildren();PAGES[tab].draw(p);$("foot").textContent="Sources: "+PAGES[tab].src}
+function start(){tabs();chrome();draw()}
+$("status").textContent=`Saved copy of the data, last changed ${D.updated}.`;start();
+fetch(LIVE,{cache:"no-cache"}).then(r=>r.ok?r.json():Promise.reject()).then(d=>{D=d;$("status").textContent=`Live data from GitHub, last changed ${D.updated}.`;start()}).catch(()=>{});
+let w=innerWidth;addEventListener("resize",()=>{if(innerWidth!==w){w=innerWidth;draw()}});
+</script>
+</body>
+</html>
