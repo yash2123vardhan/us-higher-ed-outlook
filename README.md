@@ -104,10 +104,13 @@ and international applicants, or covers high-school students.
 **Exams**
 
 - 46% of students use AI to study for tests. No reliable national figure was found for AI use *during* exams, so that gap is left open.
-- Colleges are moving back to paper. Exam-booklet sales at UC Berkeley's store rose 80% over two years, and Princeton began supervising
+- Colleges are moving back to paper. Exam-booklet sales at UC Berkeley's store rose 80% over two years
+  ([Wall Street Journal, quoted by Gizmodo](https://gizmodo.com/ai-cheating-is-so-out-of-hand-in-americas-schools-that-the-blue-books-are-coming-back-2000607771)), and Princeton began supervising
   in-person exams in July 2026 after 133 years without doing so ([source](https://www.universityherald.com/articles/80380/20260623/princeton-university-now-requires-supervised-person-exams-amid-ai-cheating-concerns.htm)).
-- In one Brown University economics course, the take-home midterm averaged 96% and the supervised final 48.6%. That is a single
-  course, 18 students withdrew first, and past finals averaged 65% to 80%.
+- In one Brown University economics course, the take-home midterm averaged 96% and the supervised final 48.6%
+  ([source](https://www.insidehighered.com/news/faculty/learning-assessment/2026/07/08/brown-professor-suspects-most-his-class-used-ai-cheat)). Past midterms averaged 65% to 80%, and past
+  finals never averaged below 65%. This is a single course: 18 students dropped it and 9 more skipped the final. A
+  [later analysis](https://arxiv.org/pdf/2607.27978) (preprint) says the scores cannot show how many students used AI, or which ones.
 
 **Does AI use weaken thinking?** The best evidence says **it depends on how it is used**.
 
@@ -117,8 +120,8 @@ and international applicants, or covers high-school students.
 | 7,200 students at 19 universities, mostly US | AI built by the instructor raised AI-free exam results (+0.32 SD) | Strong design, preprint |
 | High-school maths, PNAS 2025 | Plain chatbot: practice up 48%, later exam **down 17%**. A tutor version with safeguards largely avoided the harm | Strong design, Turkey |
 | 26 studies of critical thinking | Positive on average (+0.54), but a new study could show harm or large gains | Very mixed results |
-| MIT brain-scan study | Weaker brain connectivity while writing with ChatGPT | 54 people, preprint, methods disputed |
-| Survey of 666 people in the UK | Heavier AI users scored lower on critical thinking | Correlation only |
+| [MIT brain-scan study](https://arxiv.org/abs/2506.08872) | Weaker brain connectivity while writing with ChatGPT | 54 people, only 18 in the last session, preprint, methods disputed |
+| [Survey of 666 people in the UK](https://www.mdpi.com/2075-4698/15/1/6) | Heavier AI users scored lower on critical thinking | **Do not rely on it for now.** The journal is investigating the accuracy of its data ([notice, 21 December 2026](https://www.mdpi.com/2075-4698/16/12/475)). Correlation only |
 
 - **The pattern:** asking AI for *answers* tends to replace thinking. Asking for *hints, feedback or practice* tends to support it.
 - **Students are worried.** In the same RAND survey (ages 12 to 29, not only college), 67% agree that more AI schoolwork harms critical thinking, up from 54% earlier in 2025. Non-users are more
