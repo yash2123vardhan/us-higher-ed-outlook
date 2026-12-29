@@ -18,4 +18,4 @@ Fetching IPEDS from the Education Data Portal...
 enrollment_trends.csv: 192 rows (90 live, 3 not found)
 international_contribution.csv: 106 rows (0 live, 5 not found)
 student_ai_mindset.csv: 24 rows (0 live, 3 not found)
-ai_use_and_learning.csv: 52 rows (0 live, 1 not found)
+ai_use_and_learning.csv: 53 rows (0 live, 1 not found)
