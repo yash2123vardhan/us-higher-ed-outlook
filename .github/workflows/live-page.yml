@@ -1,8 +1,10 @@
 name: Update live page
 on:
-  schedule:   # morning and afternoon in Chicago; the second run is a backup if GitHub skips the first
+  schedule:   # GitHub often starts runs hours late, so the main run is just after midnight; the afternoon run is a backup
+    - cron: "10 0 * * *"
+      timezone: "America/Chicago"
     - cron: "23 15 * * *"
-    - cron: "23 21 * * *"
+      timezone: "America/Chicago"
   workflow_dispatch:
   push:
     branches: [main]

@@ -1,7 +1,8 @@
 name: Refresh data
 on:
   schedule:
-    - cron: "41 3 5 * *"   # monthly; IPEDS itself changes about once a year
+    - cron: "10 0 5 * *"   # monthly; IPEDS itself changes about once a year
+      timezone: "America/Chicago"
   workflow_dispatch:
   push:
     paths: [scripts/**, data/raw/snapshot_*.csv, .github/workflows/refresh.yml]

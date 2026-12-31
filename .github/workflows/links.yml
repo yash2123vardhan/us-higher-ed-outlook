@@ -1,7 +1,8 @@
 name: Check links
 on:
   schedule:
-    - cron: "47 16 * * 0"   # Sundays; a dead link fails the run, and GitHub emails the owner
+    - cron: "10 0 * * 0"   # Sundays; a dead link fails the run, and GitHub emails the owner
+      timezone: "America/Chicago"
   workflow_dispatch:
   push:
     branches: [main]
